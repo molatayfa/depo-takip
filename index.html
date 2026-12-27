@@ -308,6 +308,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3.5px rgba(164,22,26,.1
 th{background:#fbf1de}
 tr:hover td{background:#fdf8ee}
 </style>
+<style>.avatar{width:42px;height:54px;border-radius:8px;overflow:hidden;cursor:pointer;border:2px solid #e9b44c}.avatar img{width:100%;height:100%;object-fit:cover;display:block}</style>
 </head>
 <body>
 
@@ -731,6 +732,7 @@ tr:hover td{background:#fdf8ee}
             <div class="field"><label for="staffAge">Yaş</label><input id="staffAge" type="number" min="16" max="100" step="1" placeholder="25"></div>
             <div class="field"><label for="staffGender">Cinsiyet</label><select id="staffGender"><option value="">Seçiniz</option><option>Kadın</option><option>Erkek</option><option>Belirtmek istemiyor</option></select></div>
           </div>
+          <div class="field" style="margin-top:14px"><label for="staffPhoto">Vesikalık fotoğraf (isteğe bağlı)</label><input id="staffPhoto" type="file" accept="image/*"></div>
           <div class="form-actions"><button type="submit">Personeli kaydet</button></div>
         </form>
       </div>
@@ -1585,6 +1587,35 @@ tr:hover td{background:#fdf8ee}
     if(currentUser) render();
   });
 
+  async function toPhoto(file){
+    const bmp=await createImageBitmap(file);
+    const c=document.createElement("canvas"); c.width=240; c.height=320;
+    const k=Math.max(240/bmp.width,320/bmp.height);
+    c.getContext("2d").drawImage(bmp,(240-bmp.width*k)/2,(320-bmp.height*k)/2,bmp.width*k,bmp.height*k);
+    return c.toDataURL("image/jpeg",0.8);
+  }
+  function showPhoto(src){
+    if(!src) return;
+    const img=document.createElement("img");
+    img.src=src; img.alt="Profil fotoğrafı";
+    $("avatar").replaceChildren(img);
+  }
+  $("avatar").title="Fotoğraf eklemek için tıklayın";
+  $("avatar").addEventListener("click",()=>{
+    const input=document.createElement("input");
+    input.type="file"; input.accept="image/*";
+    input.onchange=async()=>{
+      try{
+        const photo=await toPhoto(input.files[0]);
+        const {error}=await supabaseClient.rpc("set_my_photo",{p_photo:photo});
+        if(error) throw error;
+        if(currentUser.userRef) currentUser.userRef.photo=photo;
+        showPhoto(photo); toast("Fotoğraf kaydedildi.");
+      }catch(err){ toast("Fotoğraf kaydedilemedi: "+cloudErrorMessage(err)); }
+    };
+    input.click();
+  });
+
   function enterApp(user){
     currentUser=user;
     if(document.activeElement && typeof document.activeElement.blur==="function") document.activeElement.blur();
@@ -1600,6 +1631,7 @@ tr:hover td{background:#fdf8ee}
     $("userName").textContent=user.name;
     $("userRole").textContent=user.label;
     $("avatar").textContent=user.role==="manager"?"👑":(priv?"🛡️":"P");
+    showPhoto(user.userRef?.photo);
 
     document.querySelectorAll(".privileged-only").forEach(el=>el.classList.toggle("hidden",!priv));
     $("storageWarningBanner").classList.add("hidden");
@@ -1767,6 +1799,13 @@ tr:hover td{background:#fdf8ee}
       try{
         const {data,error}=await supabaseClient.functions.invoke("admin-users",{body:{action:"create",personnel_code:id,email,password,first_name:first,last_name:last,full_name:first+" "+last,phone,age,gender,shift:$("staffShift").value}});
         if(error) throw error; if(data?.error) throw new Error(data.error);
+        const file=$("staffPhoto").files[0];
+        if(file){
+          try{
+            const {error:photoError}=await supabaseClient.rpc("set_staff_photo",{p_code:id,p_photo:await toPhoto(file)});
+            if(photoError) throw photoError;
+          }catch(err){alert("Personel oluşturuldu ama fotoğraf kaydedilemedi: "+cloudErrorMessage(err));}
+        }
         e.target.reset(); await refreshCloudState(); render(); toast("Personel hesabı oluşturuldu. Giriş bilgilerini personele güvenli şekilde iletin.");
       }catch(err){toast("Personel oluşturulamadı: "+cloudErrorMessage(err));}
       return;
