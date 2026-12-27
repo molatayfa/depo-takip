@@ -309,6 +309,8 @@ th{background:#fbf1de}
 tr:hover td{background:#fdf8ee}
 </style>
 <style>.avatar{width:42px;height:54px;border-radius:8px;overflow:hidden;cursor:pointer;border:2px solid #e9b44c}.avatar img{width:100%;height:100%;object-fit:cover;display:block}</style>
+<style>.restoring #loginScreen{display:none}.restoring body::before{content:"Yükleniyor…";display:grid;place-items:center;min-height:100vh;color:var(--muted)}</style>
+<script>try{if(localStorage.getItem("sb-bkxdfkpyjhpihsjktpsl-auth-token")&&!location.hash.includes("type=recovery"))document.documentElement.classList.add("restoring")}catch(e){}</script>
 </head>
 <body>
 
@@ -1201,6 +1203,7 @@ tr:hover td{background:#fdf8ee}
   }
 
   function setPage(page){
+    try{ sessionStorage.setItem("dt_page",page); }catch(e){}
     document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
     const target=$("page-"+page);
     if(target) target.classList.remove("hidden");
@@ -1687,7 +1690,7 @@ tr:hover td{background:#fdf8ee}
 
   // Sayfa yenilenince açık oturumu geri yükle
   async function restoreSession(){
-    if(!supabaseClient || location.hash.includes("type=recovery")) return;
+    if(!supabaseClient || location.hash.includes("type=recovery")){ document.documentElement.classList.remove("restoring"); return; }
     loginLock=true;
     $("loginSubmitBtn").disabled=true;
     try{
@@ -1697,11 +1700,15 @@ tr:hover td{background:#fdf8ee}
       if(error) throw error;
       if(profile.is_active===false){ await supabaseClient.auth.signOut(); return; }
       cloudMode=true;
-      enterApp(await loadCloudData(session.user,profile));
+      const account=await loadCloudData(session.user,profile);
+      let last=null; try{ last=sessionStorage.getItem("dt_page"); }catch(e){}
+      enterApp(account);
+      if(last && $("page-"+last) && (last!=="staff" || isPrivileged(account))) setPage(last);
     }catch(err){
       cloudMode=false;
       showInlineError("loginError","Oturum geri yüklenemedi: "+cloudErrorMessage(err));
     }finally{
+      document.documentElement.classList.remove("restoring");
       loginLock=false;
       $("loginSubmitBtn").disabled=false;
     }
