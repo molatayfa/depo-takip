@@ -315,11 +315,6 @@ tr:last-child td{border-bottom:0}
     </div>
     <button type="submit" id="loginSubmitBtn" style="width:100%;margin-top:6px">Giriş yap</button>
 
-    <div class="hint-box" id="loginHintBox">
-      <b>Demo Hesaplar:</b><br>
-      • Sorumlu: <b>sorumlu</b> · Şifre: <b>1234</b><br>
-      • Personel: <b>ahmet</b> · Şifre: <b>1234</b>
-    </div>
     <button type="button" class="secondary" id="showForgot" style="width:100%;margin-top:10px">Şifremi unuttum</button>
   </form>
 </div>
@@ -329,10 +324,10 @@ tr:last-child td{border-bottom:0}
   <form class="login" id="forgotForm" novalidate>
     <div class="brand-logo"><div class="brand-badge">🔑</div>Depo<span>Takip</span></div>
     <h1>Şifre sıfırlama</h1>
-    <p>Kurtarma sorunuzla şifrenizi yenileyin veya depo sorumlusuna talep gönderin.</p>
+    <p>Kayıtlı e-postanıza şifre sıfırlama bağlantısı gönderilir.</p>
     <div id="forgotError" class="inline-error hidden"></div>
-    <div class="field"><label for="forgotId">Personel ID</label><input id="forgotId" autocomplete="username" autocapitalize="none" autocorrect="off" placeholder="Personel ID"></div>
-    <button type="button" id="findRecovery" style="width:100%">Hesabı doğrula</button>
+    <div class="field"><label for="forgotId">Kayıtlı e-posta</label><input id="forgotId" type="email" autocomplete="email" autocapitalize="none" autocorrect="off" placeholder="ornek@eposta.com"></div>
+    <button type="button" id="findRecovery" style="width:100%">Sıfırlama bağlantısı gönder</button>
 
     <div id="recoveryStep" class="hidden">
       <div id="questionBox">
@@ -716,11 +711,6 @@ tr:last-child td{border-bottom:0}
         <div class="panel-head" style="flex-wrap:wrap;gap:10px">
           <h2>Kayıtlı ekip ve yetki durumu</h2>
           <span class="pill blue" id="staffCount">0 kişi</span>
-          <button type="button" class="amber-btn small" id="adminResetAllPasswords">Beş hesabın şifresini yenile</button>
-        </div>
-        <div class="alert info hidden" id="adminResetResult" style="white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0"></div>
-        <div class="form-actions hidden" id="adminResetCopyWrap" style="margin:0 0 12px">
-          <button type="button" class="secondary small" id="adminResetCopy">Şifre listesini kopyala</button>
         </div>
         <div class="table-wrap" id="staffTable"></div>
       </div>
@@ -828,15 +818,8 @@ tr:last-child td{border-bottom:0}
   const SUPABASE_URL = "https://bkxdfkpyjhpihsjktpsl.supabase.co";
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_NY2EbaYV8HBneiBss9pmIA_bjtRT8LS";
   const supabaseClient = window.supabase?.createClient
-    ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
+    ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {global:{fetch:(url,opt)=>fetch(url,{...opt,signal:AbortSignal.timeout(15000)})}})
     : null;
-  const AUTH_EMAIL_BY_CODE = {
-    P001: "staffemirhan2026@gmail.com",
-    P002: "manageremirhan@gmail.com",
-    P003: "depocuahmet@gmail.com",
-    P004: "efelo0909@gmail.com",
-    P005: "eyosah@gmail.com"
-  };
   let cloudMode = false;
   let cloudWarehouseRows = [];
   let cloudProfileRows = [];
@@ -863,15 +846,20 @@ tr:last-child td{border-bottom:0}
   // Çift kayıt koruması: sonucu kesinleşmeyen işlem, tekrar denendiğinde aynı anahtarla gider.
   const pendingKeys=new Map();
   async function sendOnce(rpcName,params){
+    if(!navigator.onLine) throw new Error("İnternet bağlantısı yok. İşlem gönderilmedi.");
     const sig=JSON.stringify([rpcName,params]);
     if(!pendingKeys.has(sig)) pendingKeys.set(sig,crypto.randomUUID());
     const {error}=await supabaseClient.rpc(rpcName,{...params,p_idempotency_key:pendingKeys.get(sig)});
     // Anahtar zaten kayıtlıysa önceki deneme başarılı olmuş demektir.
+    if(error && /fetch|abort|timeout|network|load failed/i.test(error.message||"")) throw new Error("Sunucudan yanıt alınamadı, işlemin kaydedilip kaydedilmediği belli değil. Sayfayı yenilemeden aynı işlemi tekrar gönderin; çift kayıt olmaz.");
     if(error && !/idempoten/i.test((error.message||"")+(error.details||""))) throw error;
     pendingKeys.delete(sig);
     try{ await refreshCloudState(); render(); }
     catch(e){ alert("İşlem KAYDEDİLDİ ancak ekran yenilenemedi. Tekrar girmeyin, sayfayı yenileyin."); }
   }
+
+  window.addEventListener("offline",()=>toast("İnternet bağlantısı kesildi."));
+  window.addEventListener("online",()=>toast("İnternet bağlantısı geri geldi."));
 
   let busy=false;
   function guard(fn){
@@ -918,6 +906,7 @@ tr:last-child td{border-bottom:0}
     ]);
     for(const r of [whRes,prodRes,stockRes,txRes,profilesRes]) if(r.error) throw r.error;
 
+    [whRes,prodRes,stockRes,txRes,profilesRes].forEach(r=>clean(r.data||[]));
     cloudWarehouseRows = whRes.data || [];
     cloudProfileRows = profilesRes.data || [];
     const warehouseName = new Map(cloudWarehouseRows.map(w=>[String(w.id),w.name]));
@@ -950,13 +939,28 @@ tr:last-child td{border-bottom:0}
       const type=t.transaction_type;
       return {
         id:t.id,type,productId:t.product_id,
-        reversed:(t.description||"").startsWith("Ters kayıt")||(txRes.data||[]).some(r=>(r.description||"").includes("[iptal:"+t.id+"]")),
+        reversed:/^(Ters kayıt|\[transfer\])/.test(t.description||"")||(txRes.data||[]).some(r=>(r.description||"").includes("[iptal:"+t.id+"]")),
         code:prod?.code||"-",name:prod?.name||"Silinmiş ürün",qty:Number(t.quantity)||0,
         warehouse:type==="Giriş"?(dst||src||"-"):(src||dst||"-"),
         note:t.description||"",extra:type==="Transfer"&&dst?"→ "+dst:"",user:personName,shift:person?.shift||"-",date:t.created_at
       };
     });
-    data={warehouses:cloudWarehouseRows.map(w=>w.name),products,history,users,transfers:[]};
+    const [ptRes,dlRes]=await Promise.all([
+      supabaseClient.from("pending_transfers").select("*").eq("status","bekliyor"),
+      supabaseClient.rpc("active_delegations")
+    ]);
+    const transfers=(ptRes.data||[]).map(t=>{
+      const p=products.find(x=>String(x.id)===String(t.product_id));
+      const sender=cloudProfileRows.find(u=>u.id===t.sent_by);
+      return {id:t.id,name:p?.name||"-",unit:p?.unit||"",pid:t.product_id,qty:Number(t.quantity),
+        from:warehouseName.get(String(t.from_warehouse_id)),to:warehouseName.get(String(t.to_warehouse_id)),
+        by:sender?.full_name||sender?.personnel_code||"Personel",byId:t.sent_by};
+    });
+    if(!dlRes.error) users.forEach(u=>{
+      const d=(dlRes.data||[]).find(x=>x.delegate_id===u.userRef.id);
+      u.delegateUntil=d?d.ends_at.slice(0,10):"";
+    });
+    data={warehouses:cloudWarehouseRows.map(w=>w.name),products,history,users,transfers};
     const {data:managerFlag,error:managerError}=await supabaseClient.rpc("is_manager");
     if(managerError) throw managerError;
     const me=cloudProfileRows.find(u=>u.id===authUser.id)||profile;
@@ -1060,7 +1064,7 @@ tr:last-child td{border-bottom:0}
   const badQty=(p,q)=>["Adet","Koli"].includes(p.unit) && q%1!==0;
   const isMgr=()=>currentUser?.role==="manager";
   // Sorumlu her transferi onaylar; vekil kendi gönderdiğini onaylayamaz
-  const canReceive=t=>isMgr() || (isPrivileged(currentUser) && t.byId!==currentUser.id);
+  const canReceive=t=>isMgr() || t.byId!==currentUser.authId; // depo yetkisini sunucu denetler
   let lastOp="",lastAt=0;
   function notDouble(key){
     if(key===lastOp && Date.now()-lastAt<10000 && !confirm("Aynı işlem az önce kaydedildi. Tekrar kaydedilsin mi?")) return false;
@@ -1406,6 +1410,10 @@ tr:last-child td{border-bottom:0}
             btns.push(`<button type="button" class="${active?"amber-btn":"small"} small" data-toggle-active="${u.id}">${active?"Pasife Al":"Aktifleştir"}</button>`);
             if(active) btns.push(`<button type="button" class="amber-btn small" data-open-delegate="${u.id}">Vekalet Ver / Güncelle</button>`);
           }
+          if(isRealMgr && u.role!=="manager"){
+            if(delActive) btns.push(`<button type="button" class="danger small" data-revoke-delegate="${u.id}">Vekaleti Kaldır</button>`);
+            btns.push(`<button type="button" class="secondary small" data-wh-user="${u.id}">Depo Yetkisi</button>`);
+          }
           return `<tr>
             <td><b>${[u.firstName,u.lastName].filter(Boolean).join(" ")||u.id}</b><div class="code">${u.shift||"Gündüz"}</div></td>
             <td><b>${u.id}</b></td>
@@ -1489,28 +1497,27 @@ tr:last-child td{border-bottom:0}
     renderStaff();
     $("pendingList").innerHTML=(data.transfers||[]).map(t=>`<p><b>${t.name}</b> · ${t.qty} ${t.unit} · ${t.from} → ${t.to} <span class="muted">(${t.by})</span>
       ${canReceive(t)?`<button type="button" class="small success-btn" data-tr="${t.id}" data-ok="1">Teslim al</button>
-      <button type="button" class="small danger" data-tr="${t.id}">Reddet</button>`:'<span class="pill amber">Sorumlu onayı bekliyor</span>'}</p>`).join("")||'<div class="empty">Yolda transfer yok.</div>';
+      <button type="button" class="small danger" data-tr="${t.id}">Reddet</button>`:'<span class="pill amber">Teslim onayı bekliyor</span>'}</p>`).join("")||'<div class="empty">Yolda transfer yok.</div>';
   }
 
   document.addEventListener("click",e=>{
     const b=e.target.closest("[data-tr]");
-    if(b && currentUser){
-      const t=(data.transfers||[]).find(x=>x.id===b.dataset.tr);
-      const p=t && data.products.find(x=>x.id===t.pid);
-      if(!p) return;
-      if(!canReceive(t)) return toast("Bu transferi teslim alma yetkiniz yok.");
-      const ok=!!b.dataset.ok;
-      const why=ok?"Teslim alındı":(prompt("Reddetme nedeni:")||"").trim();
-      if(!why) return;
-      const w=ok?t.to:t.from;
-      p.stock[w]=num((+p.stock[w]||0)+t.qty);
-      data.transfers=data.transfers.filter(x=>x!==t);
-      log("Transfer",p,t.qty,w,why,ok?"(teslim)":"(red, kaynağa iade)");
-      render();
-    }
+    if(b && currentUser) finishTransfer(b);
     const u=e.target.closest("[data-undo]");
     if(u && isPrivileged(currentUser)) undoMovement(u);
   });
+
+  async function finishTransfer(btn){
+    const ok=!!btn.dataset.ok;
+    const why=ok?"":(prompt("Reddetme nedeni:")||"").trim();
+    if(!ok && !why) return;
+    btn.disabled=true;
+    try{
+      const {error}=await supabaseClient.rpc("finish_transfer",{p_id:Number(btn.dataset.tr),p_accept:ok,p_reason:why});
+      if(error) throw error;
+      await refreshCloudState();render();toast(ok?"Transfer teslim alındı.":"Transfer reddedildi, stok kaynağa döndü.");
+    }catch(err){btn.disabled=false;toast("İşlem doğrulanamadı: "+cloudErrorMessage(err));}
+  }
 
   // Ters kaydı veritabanına yazar. [iptal:ID] etiketi, geri alınan kaydı işaretler.
   async function undoMovement(btn){
@@ -1646,7 +1653,7 @@ tr:last-child td{border-bottom:0}
     $("forgotScreen").classList.remove("hidden");
     $("recoveryStep").classList.add("hidden");
     $("requestStatusBox").classList.add("hidden");
-    $("forgotId").value=$("loginUser").value.trim();
+    $("forgotId").value="";
   });
 
   $("backToLogin").addEventListener("click",()=>{
@@ -1658,9 +1665,8 @@ tr:last-child td{border-bottom:0}
 
   $("findRecovery").addEventListener("click",async()=>{
     showInlineError("forgotError","");
-    const id=($("forgotId").value||"").trim().toUpperCase();
-    const email=AUTH_EMAIL_BY_CODE[id];
-    if(!email) return showInlineError("forgotError","Bu Personel ID için sıfırlama hesabı bulunamadı.");
+    const email=($("forgotId").value||"").trim().toLowerCase();
+    if(!email) return showInlineError("forgotError","Kayıtlı e-posta adresinizi girin.");
     try{
       const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:window.location.href.split("#")[0]});
       if(error) throw error;
@@ -1761,45 +1767,6 @@ tr:last-child td{border-bottom:0}
     toast("Personel kaydedildi. Varsayılan şifre: 1234");
   });
 
-  let adminResetPlaintext = "";
-  $("adminResetAllPasswords")?.addEventListener("click",async()=>{
-    if(!cloudMode || currentUser?.role!=="manager" || currentUser?.userRef?.is_active===false) return toast("Bu işlem yalnızca aktif yöneticilere açıktır.");
-    if(!confirm("P001–P005 dahil beş hesabın tamamının şifresi değiştirilecek. Eski şifreler geçersiz olacak. Devam edilsin mi?")) return;
-    const btn=$("adminResetAllPasswords");
-    btn.disabled=true; btn.textContent="Şifreler yenileniyor...";
-    const resultBox=$("adminResetResult");
-    const copyWrap=$("adminResetCopyWrap");
-    resultBox.classList.add("hidden"); copyWrap.classList.add("hidden");
-    adminResetPlaintext="";
-    try{
-      const {data:result,error}=await supabaseClient.functions.invoke("admin-reset-passwords",{body:{}});
-      if(error) throw error;
-      if(result?.error) throw new Error(result.error);
-      const rows=result?.results||[];
-      if(!rows.length) throw new Error("Sunucudan hesap sonucu dönmedi.");
-      adminResetPlaintext=rows.map(r=>r.success
-        ? `${r.personnel_code} | ${r.email} | ${r.temporary_password}`
-        : `${r.personnel_code} | ${r.email} | HATA: ${r.error||"Bilinmeyen hata"}`).join("\n");
-      const successCount=rows.filter(r=>r.success).length;
-      resultBox.textContent=`İşlem sonucu: ${successCount}/${rows.length} hesap güncellendi.\n\n${adminResetPlaintext}\n\nÖNEMLİ: Bu geçici şifreleri hemen güvenli bir yere kaydedin. Sayfayı kapatırsanız tekrar görüntüleyemezsiniz.`;
-      resultBox.classList.remove("hidden");
-      copyWrap.classList.remove("hidden");
-      if(successCount!==rows.length) toast(`${successCount}/${rows.length} hesap güncellendi. Hatalı hesapları kontrol edin.`);
-      else toast("Beş hesabın şifresi yenilendi. Şifreleri şimdi kaydedin.");
-    }catch(err){
-      resultBox.textContent="Şifre yenileme başarısız: "+cloudErrorMessage(err);
-      resultBox.classList.remove("hidden");
-      toast("Şifreler yenilenemedi.");
-    }finally{
-      btn.disabled=false; btn.textContent="Beş hesabın şifresini yenile";
-    }
-  });
-  $("adminResetCopy")?.addEventListener("click",async()=>{
-    if(!adminResetPlaintext) return;
-    try{await navigator.clipboard.writeText(adminResetPlaintext);toast("Şifre listesi panoya kopyalandı.");}
-    catch{toast("Otomatik kopyalama başarısız. Şifreleri ekrandan manuel kopyalayın.");}
-  });
-
   $("staffTable").addEventListener("click",async e=>{
     const activeBtn=e.target.closest("[data-toggle-active]");
     if(cloudMode && activeBtn && currentUser?.role==="manager"){
@@ -1810,7 +1777,7 @@ tr:last-child td{border-bottom:0}
       try{const {data:res,error}=await supabaseClient.functions.invoke("admin-users",{body:{action:"set_active",user_id:u.userRef.id,is_active:nextActive}});if(error)throw error;if(res?.error)throw new Error(res.error);await refreshCloudState();render();toast(nextActive?"Personel hesabı aktifleştirildi.":"Personel hesabı pasife alındı.");}catch(err){toast("Hesap durumu değiştirilemedi: "+cloudErrorMessage(err));}
       return;
     }
-    if(cloudMode && e.target.closest("[data-reset-user],[data-handover],[data-revoke-delegate]")) return toast("Bu işlem henüz sunucu tarafında etkinleştirilmedi.");
+    if(cloudMode && e.target.closest("[data-reset-user],[data-handover]")) return toast("Bu işlem henüz sunucu tarafında etkinleştirilmedi.");
     const resetBtn=e.target.closest("[data-reset-user]");
     if(resetBtn && isPrivileged(currentUser)){
       const u=(data.users||[]).find(x=>x.id===resetBtn.dataset.resetUser);
@@ -1835,14 +1802,25 @@ tr:last-child td{border-bottom:0}
       return;
     }
 
-    const revBtn=e.target.closest("[data-revoke-delegate]");
-    if(revBtn && currentUser?.role==="manager"){
-      const u=(data.users||[]).find(x=>x.id===revBtn.dataset.revokeDelegate);
+    const revBtn=e.target.closest("[data-revoke-delegate]"), whBtn=e.target.closest("[data-wh-user]");
+    if((revBtn||whBtn) && currentUser?.role==="manager"){
+      const id=revBtn?revBtn.dataset.revokeDelegate:whBtn.dataset.whUser;
+      const u=(data.users||[]).find(x=>x.id===id);
       if(!u) return;
-      u.delegateUntil="";
-      log("Sistem",{code:u.id,name:u.firstName+" "+u.lastName},1,"-","Vekalet yetkisi sonlandırıldı");
-      save();renderStaff();
-      toast("Vekalet sonlandırıldı.");
+      let call;
+      if(revBtn) call=["revoke_manager_delegate",{p_delegate_id:u.userRef.id}];
+      else{
+        const txt=prompt("İzinli depolar, virgülle ("+data.warehouses.join(", ")+"). Boş bırakılırsa tümü:");
+        if(txt===null) return;
+        const ids=txt.split(",").map(x=>x.trim()).filter(Boolean).map(getWarehouseId);
+        if(ids.includes(null)) return toast("Depo adı hatalı.");
+        call=["set_user_warehouses",{p_user_id:u.userRef.id,p_ids:ids}];
+      }
+      try{
+        const {error}=await supabaseClient.rpc(...call);
+        if(error) throw error;
+        await refreshCloudState();render();toast(revBtn?"Vekalet kaldırıldı.":"Depo yetkisi kaydedildi.");
+      }catch(err){toast("Kaydedilemedi: "+cloudErrorMessage(err));}
       return;
     }
 
@@ -2142,8 +2120,8 @@ tr:last-child td{border-bottom:0}
     if(badQty(p,qty)) return toast("Bu birimde küsuratlı miktar girilemez.");
     if(!notDouble(["T",p.id,from,to,qty].join())) return;
     try{
-      await runStockTransaction(p.id,"Transfer",qty,from,to,$("trNote").value.trim()||"Depolar arası transfer");
-      e.target.reset();toast("Transfer iki depo arasında atomik olarak kaydedildi.");
+      await sendOnce("start_transfer",{p_product_id:p.id,p_quantity:qty,p_from:getWarehouseId(from),p_to:getWarehouseId(to),p_description:$("trNote").value.trim()});
+      e.target.reset();toast("Transfer gönderildi, teslim onayı bekliyor.");
     }catch(err){toast("Transfer kaydedilemedi: "+cloudErrorMessage(err));}
   }));
 
@@ -2242,7 +2220,6 @@ tr:last-child td{border-bottom:0}
     $("app").classList.add("hidden");
     $("loginScreen").classList.remove("hidden");
     $("loginPass").value="";
-    $("loginHintBox").classList.add("hidden");
   });
 
   $("menuToggle").addEventListener("click",()=>{
@@ -2267,7 +2244,6 @@ tr:last-child td{border-bottom:0}
     if($(id)) $(id).addEventListener("input",()=>renderHistory());
   });
 
-  $("loginHintBox").classList.toggle("hidden",hasRealManager());
   resetPasswordFields();
 })();
 </script>
