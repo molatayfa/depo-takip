@@ -874,28 +874,41 @@ tr:last-child td{border-bottom:0}
     };
   }
 
+    async function callOnce(fn,params){
+    // Aynı işlem 10 dk içinde tekrar denenirse aynı anahtar kullanılır
+    const name="dt_pending_"+JSON.stringify([fn,params]);
+    let saved=null;
+    try{saved=JSON.parse(sessionStorage.getItem(name));}catch(e){}
+    if(!saved || Date.now()-saved.at>600000) saved={key:crypto.randomUUID(),at:Date.now()};
+    try{sessionStorage.setItem(name,JSON.stringify(saved));}catch(e){}
+
+    const {error}=await supabaseClient.rpc(fn,{...params,p_idempotency_key:saved.key});
+    if(error) throw error; // anahtar saklanır
+    try{sessionStorage.removeItem(name);}catch(e){}
+
+    try{await refreshCloudState();render();}
+    catch(e){alert("İşlem kaydedildi ama ekran yenilenemedi. Tekrar göndermeyin, sayfayı yenileyin.");}
+  }
+
   async function runStockTransaction(productId,type,quantity,sourceName,targetName,description){
-    const sourceId=sourceName?getWarehouseId(sourceName):null;
-    const targetId=targetName?getWarehouseId(targetName):null;
-    await sendOnce("process_stock_transaction",{
+    await callOnce("process_stock_transaction",{
       p_type:type,
       p_product_id:productId,
       p_quantity:quantity,
-      p_from_warehouse_id:sourceId,
-      p_to_warehouse_id:targetId,
+      p_from_warehouse_id:sourceName?getWarehouseId(sourceName):null,
+      p_to_warehouse_id:targetName?getWarehouseId(targetName):null,
       p_description:description||""
     });
   }
 
   async function runStockCount(productId,warehouseName,countedQuantity,description){
-    await sendOnce("process_stock_count",{
+    await callOnce("process_stock_count",{
       p_product_id:productId,
       p_warehouse_id:getWarehouseId(warehouseName),
       p_counted_quantity:countedQuantity,
       p_description:description||""
     });
   }
-
   async function loadCloudData(authUser, profile){
     const [whRes, prodRes, stockRes, txRes, profilesRes] = await Promise.all([
       supabaseClient.from("warehouses").select("*").order("id"),
