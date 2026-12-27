@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>DepoTakip | Akıllı Depo ve Stok Yönetimi</title>
+<title>Horoz Makine | Depo ve Stok Takip</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KPHBhdGggZD0iTTMwIDU4QzggNTIgNiAyNiAyMCAxNmMtMyAxMiAyIDIwIDEwIDI0LTYtMTItMi0yNiAxMC0zMC02IDEyLTIgMjQgOCAzNHoiIGZpbGw9IiMxZjdhNmQiLz4KPHBhdGggZD0iTTI4IDU2YzQtMTIgMTgtMTQgMjgtMTAgMi0xNCA2LTI0IDE4LTI0IDEwIDAgMTQgMTAgMTAgMjAtMiA2LTIgMTAgMCAxNiAyIDE4LTEyIDI4LTI4IDI4LTE4IDAtMzItMTQtMjgtMzB6IiBmaWxsPSIjZTg4NjJhIi8+CjxwYXRoIGQ9Ik0zOCA2MGMxMC02IDI0LTQgMzAgMi00IDEyLTIyIDE0LTMwLTJ6IiBmaWxsPSIjYjg0ODFmIi8+CjxwYXRoIGQ9Ik02NCAyNGMtNC04IDItMTQgNi04IDAtOSA5LTEwIDktMiA2LTUgMTEgMiA0IDEweiIgZmlsbD0iI2Q2MjgyOCIvPgo8cGF0aCBkPSJNODMgMzJsMTMgNC0xMyA1eiIgZmlsbD0iI2Y2YzMyYyIvPjxwYXRoIGQ9Ik03OSA0MGM4IDQgNyAxNCAxIDEzLTQtMS00LTgtMS0xM3oiIGZpbGw9IiNkNjI4MjgiLz4KPGNpcmNsZSBjeD0iNzYiIGN5PSIzMSIgcj0iMi42IiBmaWxsPSIjMTExIi8+CjxwYXRoIGQ9Ik00NiA4NXY5bS02IDJoMTJtOC0xMXY5bS02IDJoMTIiIHN0cm9rZT0iI2Y2YzMyYyIgc3Ryb2tlLXdpZHRoPSI0IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=">
 <style>
 :root{
   --bg:#f1f5fb;
@@ -281,15 +282,41 @@ tr:last-child td{border-bottom:0}
   td,th{white-space:nowrap}
 }
 </style>
+<style>
+.login-wrap{position:relative;overflow:hidden}
+.login-wrap::before,.login-wrap::after{content:"";position:absolute;bottom:4%;width:min(32vw,340px);aspect-ratio:1;background:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KPHBhdGggZD0iTTMwIDU4QzggNTIgNiAyNiAyMCAxNmMtMyAxMiAyIDIwIDEwIDI0LTYtMTItMi0yNiAxMC0zMC02IDEyLTIgMjQgOCAzNHoiIGZpbGw9IiMxZjdhNmQiLz4KPHBhdGggZD0iTTI4IDU2YzQtMTIgMTgtMTQgMjgtMTAgMi0xNCA2LTI0IDE4LTI0IDEwIDAgMTQgMTAgMTAgMjAtMiA2LTIgMTAgMCAxNiAyIDE4LTEyIDI4LTI4IDI4LTE4IDAtMzItMTQtMjgtMzB6IiBmaWxsPSIjZTg4NjJhIi8+CjxwYXRoIGQ9Ik0zOCA2MGMxMC02IDI0LTQgMzAgMi00IDEyLTIyIDE0LTMwLTJ6IiBmaWxsPSIjYjg0ODFmIi8+CjxwYXRoIGQ9Ik02NCAyNGMtNC04IDItMTQgNi04IDAtOSA5LTEwIDktMiA2LTUgMTEgMiA0IDEweiIgZmlsbD0iI2Q2MjgyOCIvPgo8cGF0aCBkPSJNODMgMzJsMTMgNC0xMyA1eiIgZmlsbD0iI2Y2YzMyYyIvPjxwYXRoIGQ9Ik03OSA0MGM4IDQgNyAxNCAxIDEzLTQtMS00LTgtMS0xM3oiIGZpbGw9IiNkNjI4MjgiLz4KPGNpcmNsZSBjeD0iNzYiIGN5PSIzMSIgcj0iMi42IiBmaWxsPSIjMTExIi8+CjxwYXRoIGQ9Ik00NiA4NXY5bS02IDJoMTJtOC0xMXY5bS02IDJoMTIiIHN0cm9rZT0iI2Y2YzMyYyIgc3Ryb2tlLXdpZHRoPSI0IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=) center/contain no-repeat;opacity:.55;pointer-events:none}
+.login-wrap::before{left:5%}
+.login-wrap::after{right:5%;transform:scaleX(-1)}
+.login-wrap>.login{position:relative;z-index:1}
+@media(max-width:700px){.login-wrap::before,.login-wrap::after{opacity:.2}}
+</style>
+<style>
+/* Horoz Makine teması */
+:root{--bg:#faf5ec;--line:#eadfcb;--blue:#a4161a;--blue-dark:#7f1014;--indigo:#6a040f;--blue2:#fdf0e1;--purple:#b45309;--purple2:#fff4e0;--shadow:0 10px 30px rgba(74,12,12,.08)}
+button{box-shadow:0 4px 12px rgba(127,16,20,.25)}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3.5px rgba(164,22,26,.16)}
+.login-wrap{background:radial-gradient(circle at 50% 0%,#9d1b1f 0%,#4a0a0d 55%,#1c0405 100%)}
+.login{border-top:6px solid #e9b44c}
+.sidebar{background:linear-gradient(180deg,#4a0a0d,#2a0608 65%,#1c0405);border-right:4px solid #e9b44c}
+.sidebar .brand-logo span{color:#f4c35b}
+.nav button.active{background:rgba(233,180,76,.2);border-color:#e9b44c}
+.nav button.active .nav-ico{background:#e9b44c;color:#2a0608}
+.brand-logo{font-weight:900;text-transform:uppercase;letter-spacing:.3px}
+.top{border-bottom:3px solid #e9b44c;padding-bottom:14px}
+.avatar{background:linear-gradient(135deg,#a4161a,#e8862a)}
+.card,.panel{border-top:3px solid #e9b44c}
+th{background:#fbf1de}
+tr:hover td{background:#fdf8ee}
+</style>
 </head>
 <body>
 
 <!-- GİRİŞ EKRANI -->
 <div id="loginScreen" class="login-wrap">
   <form class="login" id="loginForm" novalidate>
-    <div class="brand-logo"><div class="brand-badge">📦</div>Depo<span>Takip</span></div>
+    <div class="brand-logo"><div class="brand-badge" style="background:#fff;padding:3px"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KPHBhdGggZD0iTTMwIDU4QzggNTIgNiAyNiAyMCAxNmMtMyAxMiAyIDIwIDEwIDI0LTYtMTItMi0yNiAxMC0zMC02IDEyLTIgMjQgOCAzNHoiIGZpbGw9IiMxZjdhNmQiLz4KPHBhdGggZD0iTTI4IDU2YzQtMTIgMTgtMTQgMjgtMTAgMi0xNCA2LTI0IDE4LTI0IDEwIDAgMTQgMTAgMTAgMjAtMiA2LTIgMTAgMCAxNiAyIDE4LTEyIDI4LTI4IDI4LTE4IDAtMzItMTQtMjgtMzB6IiBmaWxsPSIjZTg4NjJhIi8+CjxwYXRoIGQ9Ik0zOCA2MGMxMC02IDI0LTQgMzAgMi00IDEyLTIyIDE0LTMwLTJ6IiBmaWxsPSIjYjg0ODFmIi8+CjxwYXRoIGQ9Ik02NCAyNGMtNC04IDItMTQgNi04IDAtOSA5LTEwIDktMiA2LTUgMTEgMiA0IDEweiIgZmlsbD0iI2Q2MjgyOCIvPgo8cGF0aCBkPSJNODMgMzJsMTMgNC0xMyA1eiIgZmlsbD0iI2Y2YzMyYyIvPjxwYXRoIGQ9Ik03OSA0MGM4IDQgNyAxNCAxIDEzLTQtMS00LTgtMS0xM3oiIGZpbGw9IiNkNjI4MjgiLz4KPGNpcmNsZSBjeD0iNzYiIGN5PSIzMSIgcj0iMi42IiBmaWxsPSIjMTExIi8+CjxwYXRoIGQ9Ik00NiA4NXY5bS02IDJoMTJtOC0xMXY5bS02IDJoMTIiIHN0cm9rZT0iI2Y2YzMyYyIgc3Ryb2tlLXdpZHRoPSI0IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=" alt="Horoz Makine logosu" style="width:100%;height:100%;display:block"></div>Horoz<span>Makine</span></div>
     <h1>Hoş geldin</h1>
-    <p>Depo ve stok yönetim sistemine giriş yap.</p>
+    <p>Horoz Makine depo ve stok takip sistemine giriş yap.</p>
 
     <noscript>
       <div class="noscript-banner">
@@ -322,7 +349,7 @@ tr:last-child td{border-bottom:0}
 <!-- ŞİFRE SIFIRLAMA EKRANI -->
 <div id="forgotScreen" class="login-wrap hidden">
   <form class="login" id="forgotForm" novalidate>
-    <div class="brand-logo"><div class="brand-badge">🔑</div>Depo<span>Takip</span></div>
+    <div class="brand-logo"><div class="brand-badge" style="background:#fff;padding:3px"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KPHBhdGggZD0iTTMwIDU4QzggNTIgNiAyNiAyMCAxNmMtMyAxMiAyIDIwIDEwIDI0LTYtMTItMi0yNiAxMC0zMC02IDEyLTIgMjQgOCAzNHoiIGZpbGw9IiMxZjdhNmQiLz4KPHBhdGggZD0iTTI4IDU2YzQtMTIgMTgtMTQgMjgtMTAgMi0xNCA2LTI0IDE4LTI0IDEwIDAgMTQgMTAgMTAgMjAtMiA2LTIgMTAgMCAxNiAyIDE4LTEyIDI4LTI4IDI4LTE4IDAtMzItMTQtMjgtMzB6IiBmaWxsPSIjZTg4NjJhIi8+CjxwYXRoIGQ9Ik0zOCA2MGMxMC02IDI0LTQgMzAgMi00IDEyLTIyIDE0LTMwLTJ6IiBmaWxsPSIjYjg0ODFmIi8+CjxwYXRoIGQ9Ik02NCAyNGMtNC04IDItMTQgNi04IDAtOSA5LTEwIDktMiA2LTUgMTEgMiA0IDEweiIgZmlsbD0iI2Q2MjgyOCIvPgo8cGF0aCBkPSJNODMgMzJsMTMgNC0xMyA1eiIgZmlsbD0iI2Y2YzMyYyIvPjxwYXRoIGQ9Ik03OSA0MGM4IDQgNyAxNCAxIDEzLTQtMS00LTgtMS0xM3oiIGZpbGw9IiNkNjI4MjgiLz4KPGNpcmNsZSBjeD0iNzYiIGN5PSIzMSIgcj0iMi42IiBmaWxsPSIjMTExIi8+CjxwYXRoIGQ9Ik00NiA4NXY5bS02IDJoMTJtOC0xMXY5bS02IDJoMTIiIHN0cm9rZT0iI2Y2YzMyYyIgc3Ryb2tlLXdpZHRoPSI0IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=" alt="Horoz Makine logosu" style="width:100%;height:100%;display:block"></div>Horoz<span>Makine</span></div>
     <h1>Şifre sıfırlama</h1>
     <p>Kayıtlı e-postanıza şifre sıfırlama bağlantısı gönderilir.</p>
     <div id="forgotError" class="inline-error hidden"></div>
@@ -366,7 +393,7 @@ tr:last-child td{border-bottom:0}
 <!-- İLK GİRİŞ KURTARMA SORUSU EKRANI -->
 <div id="firstSetupScreen" class="login-wrap hidden">
   <form class="login" id="firstSetupForm" novalidate>
-    <div class="brand-logo"><div class="brand-badge">🛡️</div>Depo<span>Takip</span></div>
+    <div class="brand-logo"><div class="brand-badge" style="background:#fff;padding:3px"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KPHBhdGggZD0iTTMwIDU4QzggNTIgNiAyNiAyMCAxNmMtMyAxMiAyIDIwIDEwIDI0LTYtMTItMi0yNiAxMC0zMC02IDEyLTIgMjQgOCAzNHoiIGZpbGw9IiMxZjdhNmQiLz4KPHBhdGggZD0iTTI4IDU2YzQtMTIgMTgtMTQgMjgtMTAgMi0xNCA2LTI0IDE4LTI0IDEwIDAgMTQgMTAgMTAgMjAtMiA2LTIgMTAgMCAxNiAyIDE4LTEyIDI4LTI4IDI4LTE4IDAtMzItMTQtMjgtMzB6IiBmaWxsPSIjZTg4NjJhIi8+CjxwYXRoIGQ9Ik0zOCA2MGMxMC02IDI0LTQgMzAgMi00IDEyLTIyIDE0LTMwLTJ6IiBmaWxsPSIjYjg0ODFmIi8+CjxwYXRoIGQ9Ik02NCAyNGMtNC04IDItMTQgNi04IDAtOSA5LTEwIDktMiA2LTUgMTEgMiA0IDEweiIgZmlsbD0iI2Q2MjgyOCIvPgo8cGF0aCBkPSJNODMgMzJsMTMgNC0xMyA1eiIgZmlsbD0iI2Y2YzMyYyIvPjxwYXRoIGQ9Ik03OSA0MGM4IDQgNyAxNCAxIDEzLTQtMS00LTgtMS0xM3oiIGZpbGw9IiNkNjI4MjgiLz4KPGNpcmNsZSBjeD0iNzYiIGN5PSIzMSIgcj0iMi42IiBmaWxsPSIjMTExIi8+CjxwYXRoIGQ9Ik00NiA4NXY5bS02IDJoMTJtOC0xMXY5bS02IDJoMTIiIHN0cm9rZT0iI2Y2YzMyYyIgc3Ryb2tlLXdpZHRoPSI0IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=" alt="Horoz Makine logosu" style="width:100%;height:100%;display:block"></div>Horoz<span>Makine</span></div>
     <h1>İlk giriş güvenlik ayarı</h1>
     <p>Şifrenizi unutmanız durumunda kullanmak için bir kurtarma sorusu seçin. Bu bilgi daha sonra değiştirilemez.</p>
     <div class="field">
@@ -388,7 +415,7 @@ tr:last-child td{border-bottom:0}
 <!-- ANA UYGULAMA -->
 <div id="app" class="app hidden">
   <aside class="sidebar">
-    <div class="brand-logo"><div class="brand-badge">📦</div>Depo<span>Takip</span></div>
+    <div class="brand-logo"><div class="brand-badge" style="background:#fff;padding:3px"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KPHBhdGggZD0iTTMwIDU4QzggNTIgNiAyNiAyMCAxNmMtMyAxMiAyIDIwIDEwIDI0LTYtMTItMi0yNiAxMC0zMC02IDEyLTIgMjQgOCAzNHoiIGZpbGw9IiMxZjdhNmQiLz4KPHBhdGggZD0iTTI4IDU2YzQtMTIgMTgtMTQgMjgtMTAgMi0xNCA2LTI0IDE4LTI0IDEwIDAgMTQgMTAgMTAgMjAtMiA2LTIgMTAgMCAxNiAyIDE4LTEyIDI4LTI4IDI4LTE4IDAtMzItMTQtMjgtMzB6IiBmaWxsPSIjZTg4NjJhIi8+CjxwYXRoIGQ9Ik0zOCA2MGMxMC02IDI0LTQgMzAgMi00IDEyLTIyIDE0LTMwLTJ6IiBmaWxsPSIjYjg0ODFmIi8+CjxwYXRoIGQ9Ik02NCAyNGMtNC04IDItMTQgNi04IDAtOSA5LTEwIDktMiA2LTUgMTEgMiA0IDEweiIgZmlsbD0iI2Q2MjgyOCIvPgo8cGF0aCBkPSJNODMgMzJsMTMgNC0xMyA1eiIgZmlsbD0iI2Y2YzMyYyIvPjxwYXRoIGQ9Ik03OSA0MGM4IDQgNyAxNCAxIDEzLTQtMS00LTgtMS0xM3oiIGZpbGw9IiNkNjI4MjgiLz4KPGNpcmNsZSBjeD0iNzYiIGN5PSIzMSIgcj0iMi42IiBmaWxsPSIjMTExIi8+CjxwYXRoIGQ9Ik00NiA4NXY5bS02IDJoMTJtOC0xMXY5bS02IDJoMTIiIHN0cm9rZT0iI2Y2YzMyYyIgc3Ryb2tlLXdpZHRoPSI0IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=" alt="Horoz Makine logosu" style="width:100%;height:100%;display:block"></div>Horoz<span>Makine</span></div>
     <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="nav">☰</button>
     <nav class="nav" id="nav">
       <button type="button" data-page="dashboard" class="active"><span class="nav-ico">📊</span> Genel Bakış</button>
@@ -402,7 +429,8 @@ tr:last-child td{border-bottom:0}
       <button type="button" data-page="settings"><span class="nav-ico">⚙️</span> Ayarlar</button>
     </nav>
     <div class="sidefoot">
-      <b>DepoTakip Pro v2.4</b><br>
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KPHBhdGggZD0iTTMwIDU4QzggNTIgNiAyNiAyMCAxNmMtMyAxMiAyIDIwIDEwIDI0LTYtMTItMi0yNiAxMC0zMC02IDEyLTIgMjQgOCAzNHoiIGZpbGw9IiMxZjdhNmQiLz4KPHBhdGggZD0iTTI4IDU2YzQtMTIgMTgtMTQgMjgtMTAgMi0xNCA2LTI0IDE4LTI0IDEwIDAgMTQgMTAgMTAgMjAtMiA2LTIgMTAgMCAxNiAyIDE4LTEyIDI4LTI4IDI4LTE4IDAtMzItMTQtMjgtMzB6IiBmaWxsPSIjZTg4NjJhIi8+CjxwYXRoIGQ9Ik0zOCA2MGMxMC02IDI0LTQgMzAgMi00IDEyLTIyIDE0LTMwLTJ6IiBmaWxsPSIjYjg0ODFmIi8+CjxwYXRoIGQ9Ik02NCAyNGMtNC04IDItMTQgNi04IDAtOSA5LTEwIDktMiA2LTUgMTEgMiA0IDEweiIgZmlsbD0iI2Q2MjgyOCIvPgo8cGF0aCBkPSJNODMgMzJsMTMgNC0xMyA1eiIgZmlsbD0iI2Y2YzMyYyIvPjxwYXRoIGQ9Ik03OSA0MGM4IDQgNyAxNCAxIDEzLTQtMS00LTgtMS0xM3oiIGZpbGw9IiNkNjI4MjgiLz4KPGNpcmNsZSBjeD0iNzYiIGN5PSIzMSIgcj0iMi42IiBmaWxsPSIjMTExIi8+CjxwYXRoIGQ9Ik00NiA4NXY5bS02IDJoMTJtOC0xMXY5bS02IDJoMTIiIHN0cm9rZT0iI2Y2YzMyYyIgc3Ryb2tlLXdpZHRoPSI0IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=" alt="" style="width:72px;display:block;margin-bottom:6px">
+      <b>Horoz Makine</b><br>
       Tek Sorumlu · Vekalet · Barkod · ABC Analizi
     </div>
   </aside>
@@ -874,41 +902,28 @@ tr:last-child td{border-bottom:0}
     };
   }
 
-    async function callOnce(fn,params){
-    // Aynı işlem 10 dk içinde tekrar denenirse aynı anahtar kullanılır
-    const name="dt_pending_"+JSON.stringify([fn,params]);
-    let saved=null;
-    try{saved=JSON.parse(sessionStorage.getItem(name));}catch(e){}
-    if(!saved || Date.now()-saved.at>600000) saved={key:crypto.randomUUID(),at:Date.now()};
-    try{sessionStorage.setItem(name,JSON.stringify(saved));}catch(e){}
-
-    const {error}=await supabaseClient.rpc(fn,{...params,p_idempotency_key:saved.key});
-    if(error) throw error; // anahtar saklanır
-    try{sessionStorage.removeItem(name);}catch(e){}
-
-    try{await refreshCloudState();render();}
-    catch(e){alert("İşlem kaydedildi ama ekran yenilenemedi. Tekrar göndermeyin, sayfayı yenileyin.");}
-  }
-
   async function runStockTransaction(productId,type,quantity,sourceName,targetName,description){
-    await callOnce("process_stock_transaction",{
+    const sourceId=sourceName?getWarehouseId(sourceName):null;
+    const targetId=targetName?getWarehouseId(targetName):null;
+    await sendOnce("process_stock_transaction",{
       p_type:type,
       p_product_id:productId,
       p_quantity:quantity,
-      p_from_warehouse_id:sourceName?getWarehouseId(sourceName):null,
-      p_to_warehouse_id:targetName?getWarehouseId(targetName):null,
+      p_from_warehouse_id:sourceId,
+      p_to_warehouse_id:targetId,
       p_description:description||""
     });
   }
 
   async function runStockCount(productId,warehouseName,countedQuantity,description){
-    await callOnce("process_stock_count",{
+    await sendOnce("process_stock_count",{
       p_product_id:productId,
       p_warehouse_id:getWarehouseId(warehouseName),
       p_counted_quantity:countedQuantity,
       p_description:description||""
     });
   }
+
   async function loadCloudData(authUser, profile){
     const [whRes, prodRes, stockRes, txRes, profilesRes] = await Promise.all([
       supabaseClient.from("warehouses").select("*").order("id"),
@@ -2017,7 +2032,7 @@ tr:last-child td{border-bottom:0}
     const blob=new Blob([csv],{type:"text/csv;charset=utf-8;"});
     const a=document.createElement("a");
     a.href=URL.createObjectURL(blob);
-    a.download=`DepoTakip_Stok_${new Date().toISOString().slice(0,10)}.csv`;
+    a.download=`HorozMakine_Stok_${new Date().toISOString().slice(0,10)}.csv`;
     a.click();
     toast("Excel uyumlu CSV raporu indirildi.");
   });
@@ -2028,7 +2043,7 @@ tr:last-child td{border-bottom:0}
     const blob=new Blob([JSON.stringify(data,(k,v)=>gizli.includes(k)?undefined:v,2)],{type:"application/json"});
     const a=document.createElement("a");
     a.href=URL.createObjectURL(blob);
-    a.download=`DepoTakip_Yedek_${new Date().toISOString().slice(0,10)}.json`;
+    a.download=`HorozMakine_Yedek_${new Date().toISOString().slice(0,10)}.json`;
     a.click();
     toast("JSON yedek dosyası indirildi.");
   });
