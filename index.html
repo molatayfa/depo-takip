@@ -1,0 +1,2275 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>DepoTakip | Akıllı Depo ve Stok Yönetimi</title>
+<style>
+:root{
+  --bg:#f1f5fb;
+  --panel:#ffffff;
+  --ink:#0f172a;
+  --muted:#64748b;
+  --line:#e2e8f0;
+  --blue:#2563eb;
+  --blue-dark:#1d4ed8;
+  --blue2:#eff6ff;
+  --indigo:#4f46e5;
+  --green:#059669;
+  --green2:#ecfdf5;
+  --red:#dc2626;
+  --red2:#fef2f2;
+  --amber:#d97706;
+  --amber2:#fffbeb;
+  --purple:#7c3aed;
+  --purple2:#f5f3ff;
+  --cyan:#0891b2;
+  --cyan2:#ecfeff;
+  --shadow:0 10px 30px rgba(15,23,42,.06);
+  --shadow-lg:0 20px 45px rgba(15,23,42,.14);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh;min-height:100dvh}
+button,input,select,textarea{font:inherit;-webkit-appearance:none;appearance:none}
+button{
+  cursor:pointer;border:0;border-radius:11px;padding:11px 16px;
+  background:linear-gradient(135deg,var(--blue),var(--indigo));
+  color:#fff;font-weight:650;touch-action:manipulation;
+  box-shadow:0 4px 12px rgba(37,99,235,.22);
+  transition:transform .12s ease,opacity .15s ease,box-shadow .15s ease;
+}
+button:active{transform:scale(.98)}
+button:disabled{opacity:.55;cursor:not-allowed;transform:none}
+button.secondary{background:#eef2f7;color:#1e293b;box-shadow:none}
+button.secondary:hover{background:#e2e8f0}
+button.success-btn{background:linear-gradient(135deg,#059669,#10b981);box-shadow:0 4px 12px rgba(5,150,105,.22)}
+button.amber-btn{background:linear-gradient(135deg,#d97706,#f59e0b);box-shadow:0 4px 12px rgba(217,119,6,.22)}
+button.danger{background:var(--red2);color:var(--red);box-shadow:none;border:1px solid #fecaca}
+button.small{padding:7px 11px;font-size:13px;border-radius:9px}
+input,select,textarea{
+  width:100%;padding:11px 13px;border:1.5px solid var(--line);
+  border-radius:11px;background:#fff;color:var(--ink);outline:none;
+  transition:border-color .15s ease,box-shadow .15s ease;
+}
+select{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;padding-right:36px;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3.5px rgba(37,99,235,.14)}
+.pw-wrap{position:relative;display:flex;align-items:center}
+.pw-wrap input{padding-right:44px}
+.pw-toggle{
+  position:absolute;right:6px;background:transparent;color:var(--muted);
+  padding:6px;border-radius:8px;display:inline-flex;align-items:center;
+  justify-content:center;width:34px;height:34px;box-shadow:none;
+}
+.pw-toggle:hover{background:#f1f5f9;color:var(--ink)}
+
+/* Login & Auth Screens */
+.login-wrap{
+  min-height:100vh;min-height:100dvh;display:grid;place-items:center;
+  padding:20px;
+  background:radial-gradient(circle at 15% 15%,#1e3a8a 0%,#0f172a 55%,#090d16 100%);
+}
+.login{
+  width:min(440px,100%);background:#fff;padding:30px 28px;
+  border:1px solid rgba(255,255,255,.15);border-radius:22px;box-shadow:var(--shadow-lg);
+}
+.brand-logo{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:850;letter-spacing:-.5px}
+.brand-badge{
+  width:36px;height:36px;border-radius:11px;
+  background:linear-gradient(135deg,#3b82f6,#6366f1);
+  color:#fff;display:grid;place-items:center;font-size:18px;
+  box-shadow:0 6px 16px rgba(59,130,246,.35);
+}
+.brand-logo span{color:var(--blue)}
+.login h1{margin:14px 0 4px;font-size:25px;letter-spacing:-.6px}
+.login p{color:var(--muted);margin:0 0 18px;font-size:14px}
+.login .field{margin:13px 0}
+.hint-box{
+  margin-top:14px;padding:11px 13px;border-radius:12px;
+  background:var(--blue2);border:1px solid #bfdbfe;color:#1e40af;font-size:12.5px;
+}
+.inline-error{
+  padding:11px 13px;border-radius:11px;background:var(--red2);
+  border:1px solid #fecaca;color:var(--red);font-size:13px;font-weight:600;
+  margin:12px 0;
+}
+.noscript-banner{
+  background:#fffbeb;border:2px solid #f59e0b;color:#78350f;
+  padding:14px;border-radius:14px;margin-bottom:16px;font-size:13.5px;line-height:1.45;
+}
+.noscript-banner b{display:block;font-size:14.5px;color:#92400e;margin-bottom:4px}
+
+/* App Shell */
+.app{display:grid;grid-template-columns:260px 1fr;min-height:100vh;min-height:100dvh}
+.sidebar{
+  background:linear-gradient(180deg,#0f172a 0%,#172038 60%,#111827 100%);
+  color:#fff;padding:22px 16px;display:flex;flex-direction:column;gap:20px;
+  border-right:1px solid rgba(255,255,255,.06);
+}
+.sidebar .brand-logo{color:#fff;padding:0 6px}
+.sidebar .brand-logo span{color:#60a5fa}
+.nav{display:grid;gap:5px}
+.nav button{
+  background:transparent;color:#cbd5e1;text-align:left;font-weight:550;
+  box-shadow:none;display:flex;align-items:center;gap:10px;padding:11px 13px;
+  border-radius:12px;
+}
+.nav button:hover{background:rgba(255,255,255,.08);color:#fff}
+.nav button.active{
+  background:linear-gradient(135deg,rgba(59,130,246,.28),rgba(99,102,241,.28));
+  color:#fff;font-weight:700;border:1px solid rgba(96,165,250,.32);
+}
+.nav-ico{
+  width:26px;height:26px;border-radius:8px;display:inline-grid;place-items:center;
+  background:rgba(255,255,255,.08);font-size:14px;flex-shrink:0;
+}
+.nav button.active .nav-ico{background:var(--blue);color:#fff}
+.sidefoot{
+  margin-top:auto;color:#94a3b8;font-size:12px;padding:12px;
+  background:rgba(255,255,255,.04);border-radius:12px;line-height:1.45;
+}
+
+main{padding:26px;max-width:1540px;width:100%;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.eyebrow{color:var(--blue);font-size:11.5px;text-transform:uppercase;letter-spacing:1.1px;font-weight:800}
+.top h1{font-size:26px;margin:2px 0 0;letter-spacing:-.7px}
+.userbox{
+  display:flex;align-items:center;gap:11px;background:#fff;
+  border:1px solid var(--line);border-radius:14px;padding:8px 13px;
+  box-shadow:var(--shadow);
+}
+.avatar{
+  width:38px;height:38px;border-radius:11px;
+  background:linear-gradient(135deg,var(--blue),var(--purple));
+  color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;
+}
+
+/* KPI Cards */
+.kpi-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:18px}
+.card,.panel{
+  background:var(--panel);border:1px solid var(--line);border-radius:18px;
+  padding:18px;box-shadow:var(--shadow);
+}
+.kpi-card{position:relative;overflow:hidden;border-top:4px solid var(--blue)}
+.kpi-card.k-green{border-top-color:var(--green)}
+.kpi-card.k-purple{border-top-color:var(--purple)}
+.kpi-card.k-red{border-top-color:var(--red)}
+.kpi-card.k-amber{border-top-color:var(--amber)}
+.kpi-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.kpi-icon{
+  width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  font-size:16px;background:var(--blue2);color:var(--blue);
+}
+.k-green .kpi-icon{background:var(--green2);color:var(--green)}
+.k-purple .kpi-icon{background:var(--purple2);color:var(--purple)}
+.k-red .kpi-icon{background:var(--red2);color:var(--red)}
+.k-amber .kpi-icon{background:var(--amber2);color:var(--amber)}
+.stat-label{font-size:12.5px;color:var(--muted);font-weight:650}
+.stat-value{font-size:25px;font-weight:850;letter-spacing:-.8px;margin-top:8px}
+.stat-note{font-size:12px;color:var(--muted);margin-top:3px}
+
+.content-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:16px}
+.panel h2{font-size:16.5px;margin:0 0 14px;letter-spacing:-.3px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.panel-head h2{margin:0}
+.muted{color:var(--muted)}
+.pill{
+  display:inline-flex;align-items:center;gap:4px;padding:4px 9px;
+  border-radius:999px;font-size:11.5px;font-weight:750;
+  background:#eef2f7;color:#475569;white-space:nowrap;
+}
+.pill.green{background:var(--green2);color:var(--green)}
+.pill.red{background:var(--red2);color:var(--red)}
+.pill.amber{background:var(--amber2);color:var(--amber)}
+.pill.blue{background:var(--blue2);color:var(--blue)}
+.pill.purple{background:var(--purple2);color:var(--purple)}
+
+table{width:100%;border-collapse:collapse}
+th{
+  text-align:left;color:var(--muted);font-size:11.5px;text-transform:uppercase;
+  letter-spacing:.4px;font-weight:750;padding:10px 9px;border-bottom:1.5px solid var(--line);
+  background:#f8fafc;
+}
+td{padding:11px 9px;border-bottom:1px solid #f1f5f9;font-size:13px;vertical-align:middle}
+tr:hover td{background:#f8fafc}
+tr:last-child td{border-bottom:0}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.product-name{font-weight:700;color:var(--ink)}
+.code{color:var(--muted);font-size:12px}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.field{display:grid;gap:6px}
+.field label{font-size:13px;font-weight:700;color:#334155}
+.field.full{grid-column:1/-1}
+.form-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.hidden{display:none!important}
+.empty{text-align:center;padding:28px;color:var(--muted);font-size:14px}
+.alert{
+  padding:12px 14px;border-radius:12px;background:var(--amber2);
+  border:1px solid #fde68a;color:#92400e;font-size:13px;margin-bottom:14px;
+}
+.alert.info{background:var(--blue2);border-color:#bfdbfe;color:#1e40af}
+.alert.success{background:var(--green2);border-color:#a7f3d0;color:#065f46}
+.alert.danger{background:var(--red2);border-color:#fecaca;color:#991b1b}
+.toast{
+  position:fixed;bottom:20px;right:20px;background:#0f172a;color:#fff;
+  padding:13px 17px;border-radius:13px;box-shadow:var(--shadow-lg);
+  z-index:2000;font-size:13.5px;font-weight:600;max-width:min(380px,calc(100vw - 32px));
+}
+.divider{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;margin:16px 0}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+.req-banner{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.input-with-btn{display:flex;gap:8px;align-items:stretch}
+.input-with-btn input,.input-with-btn select{flex:1}
+.progress-bar{height:10px;border-radius:999px;background:#e2e8f0;overflow:hidden;display:flex;margin-top:8px}
+.progress-seg{height:100%;transition:width .3s ease}
+.filter-bar{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1fr;gap:10px;margin-bottom:14px}
+.diff-box{
+  padding:12px 14px;border-radius:12px;background:#f8fafc;border:1.5px solid var(--line);
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:12px;
+}
+
+/* Modal */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(15,23,42,.65);backdrop-filter:blur(3px);
+  z-index:1000;display:grid;place-items:center;padding:16px;overflow-y:auto;
+}
+.modal-card{
+  width:min(480px,100%);background:#fff;padding:24px;border-radius:20px;
+  box-shadow:var(--shadow-lg);margin:auto;
+}
+
+.menu-toggle{display:none}
+@media(max-width:1180px){
+  .kpi-grid{grid-template-columns:repeat(3,1fr)}
+  .filter-bar{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:900px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .sidebar{
+    width:100%;min-width:0;display:grid;grid-template-columns:1fr auto;
+    align-items:center;gap:8px;padding:12px 14px;position:sticky;top:0;z-index:30;
+  }
+  .menu-toggle{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:42px;height:42px;padding:0;border-radius:11px;
+    background:rgba(255,255,255,.12);color:#fff;font-size:22px;box-shadow:none;
+  }
+  .nav{display:none;grid-column:1/-1;width:100%;padding:8px 0 4px;gap:5px}
+  .nav.open{display:grid;grid-template-columns:1fr}
+  .sidefoot{display:none}
+  main{min-width:0;width:100%;padding:16px}
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .content-grid{grid-template-columns:1fr}
+  /* iOS Safari otomatik yakınlaştırmasını (auto-zoom) önlemek için 16px */
+  input,select,textarea{font-size:16px}
+}
+@media(max-width:560px){
+  main{padding:12px}
+  .top h1{font-size:22px}
+  .kpi-grid{gap:10px}
+  .card,.panel{padding:14px}
+  .stat-value{font-size:21px}
+  .form-grid,.filter-bar{grid-template-columns:1fr}
+  .field.full{grid-column:auto}
+  .userbox{width:100%;justify-content:space-between}
+  td,th{white-space:nowrap}
+}
+</style>
+</head>
+<body>
+
+<!-- GİRİŞ EKRANI -->
+<div id="loginScreen" class="login-wrap">
+  <form class="login" id="loginForm" novalidate>
+    <div class="brand-logo"><div class="brand-badge">📦</div>Depo<span>Takip</span></div>
+    <h1>Hoş geldin</h1>
+    <p>Depo ve stok yönetim sistemine giriş yap.</p>
+
+    <noscript>
+      <div class="noscript-banner">
+        <b>⚠️ WhatsApp Önizlemesinde Butonlar Çalışmaz</b>
+        iPhone, güvenlik nedeniyle WhatsApp içindeki dosya önizlemesinde JavaScript'i engeller. Giriş yapabilmek için:<br>
+        1. Sağ üst veya sol alt köşedeki <b>Paylaş (↑)</b> simgesine dokunun.<br>
+        2. <b>"Safari'de Aç"</b> (veya Chrome'da Aç / Dosyalara Kaydet) seçeneğini seçin.
+      </div>
+    </noscript>
+
+    <div id="loginError" class="inline-error hidden" role="alert"></div>
+
+    <div class="field">
+      <label for="loginUser">Personel ID</label>
+      <input id="loginUser" type="text" placeholder="Personel ID'nizi girin" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false">
+    </div>
+    <div class="field">
+      <label for="loginPass">Şifre</label>
+      <div class="pw-wrap">
+        <input id="loginPass" type="password" placeholder="••••" autocomplete="current-password">
+        <button type="button" class="pw-toggle" data-toggle-pw="loginPass" aria-label="Şifreyi göster"></button>
+      </div>
+    </div>
+    <button type="submit" id="loginSubmitBtn" style="width:100%;margin-top:6px">Giriş yap</button>
+
+    <div class="hint-box" id="loginHintBox">
+      <b>Demo Hesaplar:</b><br>
+      • Sorumlu: <b>sorumlu</b> · Şifre: <b>1234</b><br>
+      • Personel: <b>ahmet</b> · Şifre: <b>1234</b>
+    </div>
+    <button type="button" class="secondary" id="showForgot" style="width:100%;margin-top:10px">Şifremi unuttum</button>
+  </form>
+</div>
+
+<!-- ŞİFRE SIFIRLAMA EKRANI -->
+<div id="forgotScreen" class="login-wrap hidden">
+  <form class="login" id="forgotForm" novalidate>
+    <div class="brand-logo"><div class="brand-badge">🔑</div>Depo<span>Takip</span></div>
+    <h1>Şifre sıfırlama</h1>
+    <p>Kurtarma sorunuzla şifrenizi yenileyin veya depo sorumlusuna talep gönderin.</p>
+    <div id="forgotError" class="inline-error hidden"></div>
+    <div class="field"><label for="forgotId">Personel ID</label><input id="forgotId" autocomplete="username" autocapitalize="none" autocorrect="off" placeholder="Personel ID"></div>
+    <button type="button" id="findRecovery" style="width:100%">Hesabı doğrula</button>
+
+    <div id="recoveryStep" class="hidden">
+      <div id="questionBox">
+        <div class="alert info" id="recoveryQuestion" style="margin-top:14px"></div>
+        <div class="field"><label for="recoveryAnswer">Kurtarma cevabı</label><input id="recoveryAnswer" autocomplete="off"></div>
+        <div class="field">
+          <label for="recoveryNewPass">Yeni şifre</label>
+          <div class="pw-wrap">
+            <input id="recoveryNewPass" type="password">
+            <button type="button" class="pw-toggle" data-toggle-pw="recoveryNewPass" aria-label="Şifreyi göster"></button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="recoveryNewPass2">Yeni şifre tekrar</label>
+          <div class="pw-wrap">
+            <input id="recoveryNewPass2" type="password">
+            <button type="button" class="pw-toggle" data-toggle-pw="recoveryNewPass2" aria-label="Şifreyi göster"></button>
+          </div>
+        </div>
+        <button type="submit" id="recoverySubmitBtn" style="width:100%">Şifreyi yenile</button>
+      </div>
+
+      <div id="noQuestionAlert" class="alert hidden" style="margin-top:14px">
+        Bu hesap için henüz kurtarma sorusu tanımlanmamış. Aşağıdaki butondan depo sorumlusuna şifre sıfırlama talebi gönderebilirsiniz.
+      </div>
+
+      <div class="divider">veya</div>
+      <div id="requestStatusBox" class="alert success hidden"></div>
+      <button type="button" class="secondary" id="requestAdminReset" style="width:100%">Sorumludan şifre sıfırlama iste</button>
+    </div>
+
+    <button type="button" class="secondary" id="backToLogin" style="width:100%;margin-top:12px">Giriş ekranına dön</button>
+  </form>
+</div>
+
+<!-- İLK GİRİŞ KURTARMA SORUSU EKRANI -->
+<div id="firstSetupScreen" class="login-wrap hidden">
+  <form class="login" id="firstSetupForm" novalidate>
+    <div class="brand-logo"><div class="brand-badge">🛡️</div>Depo<span>Takip</span></div>
+    <h1>İlk giriş güvenlik ayarı</h1>
+    <p>Şifrenizi unutmanız durumunda kullanmak için bir kurtarma sorusu seçin. Bu bilgi daha sonra değiştirilemez.</p>
+    <div class="field">
+      <label for="firstQuestion">Kurtarma sorusu</label>
+      <select id="firstQuestion">
+        <option value="">Soru seçiniz</option>
+        <option>İlk evcil hayvanınızın adı nedir?</option>
+        <option>Doğduğunuz şehir neresidir?</option>
+        <option>Çocukluk lakabınız nedir?</option>
+        <option>İlkokul öğretmeninizin soyadı nedir?</option>
+        <option>En sevdiğiniz çocukluk arkadaşınızın adı nedir?</option>
+      </select>
+    </div>
+    <div class="field"><label for="firstAnswer">Kurtarma sorusunun cevabı</label><input id="firstAnswer" autocomplete="off"></div>
+    <button type="submit" style="width:100%">Kaydet ve devam et</button>
+  </form>
+</div>
+
+<!-- ANA UYGULAMA -->
+<div id="app" class="app hidden">
+  <aside class="sidebar">
+    <div class="brand-logo"><div class="brand-badge">📦</div>Depo<span>Takip</span></div>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="nav">☰</button>
+    <nav class="nav" id="nav">
+      <button type="button" data-page="dashboard" class="active"><span class="nav-ico">📊</span> Genel Bakış</button>
+      <button type="button" data-page="products"><span class="nav-ico">📦</span> Ürünler &amp; Depolar</button>
+      <button type="button" data-page="transaction"><span class="nav-ico">⚡</span> Stok İşlemi</button>
+      <button type="button" data-page="transfer"><span class="nav-ico">⇄</span> Depo Transferi</button>
+      <button type="button" data-page="history"><span class="nav-ico">🕒</span> Hareket Geçmişi</button>
+      <button type="button" data-page="analytics"><span class="nav-ico">📈</span> Analiz &amp; Raporlar</button>
+      <button type="button" data-page="count"><span class="nav-ico">📋</span> Sayım / Düzeltme</button>
+      <button type="button" data-page="staff" class="privileged-only"><span class="nav-ico">👥</span> Personeller <span id="navStaffBadge" class="pill amber hidden" style="margin-left:auto">0</span></button>
+      <button type="button" data-page="settings"><span class="nav-ico">⚙️</span> Ayarlar</button>
+    </nav>
+    <div class="sidefoot">
+      <b>DepoTakip Pro v2.4</b><br>
+      Tek Sorumlu · Vekalet · Barkod · ABC Analizi
+    </div>
+  </aside>
+
+  <main>
+    <header class="top">
+      <div>
+        <div class="eyebrow">Akıllı Depo Yönetim Paneli</div>
+        <h1 id="pageTitle">Genel Bakış</h1>
+      </div>
+      <div class="userbox">
+        <div class="avatar" id="avatar">S</div>
+        <div>
+          <b id="userName">Sorumlu</b>
+          <div class="muted" style="font-size:12px" id="userRole">Depo Sorumlusu</div>
+        </div>
+        <button type="button" class="secondary small" id="logout">Çıkış</button>
+      </div>
+    </header>
+
+    <!-- GENEL BAKIŞ -->
+    <section id="page-dashboard">
+      <div id="storageWarningBanner" class="alert info hidden">
+        Tarayıcı yerel kaydı kısıtladığı için veriler şu an geçici oturum hafızasında tutuluyor. Kalıcı kayıt için <b>JSON Yedek Al</b> özelliğini kullanabilirsiniz.
+      </div>
+      <div id="delegationBanner" class="alert success hidden"></div>
+      <div id="dashboardResetAlert" class="alert req-banner privileged-only hidden">
+        <span id="dashboardResetText">Bekleyen şifre sıfırlama talebi var.</span>
+        <button type="button" class="small" data-goto="staff">Personellere git</button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="card kpi-card">
+          <div class="kpi-top"><span class="stat-label">Ürün Çeşidi</span><span class="kpi-icon">📦</span></div>
+          <div class="stat-value" id="statProducts">0</div>
+          <div class="stat-note">Aktif stok kartı</div>
+        </div>
+        <div class="card kpi-card k-green">
+          <div class="kpi-top"><span class="stat-label">Toplam Stok</span><span class="kpi-icon">🏭</span></div>
+          <div class="stat-value" id="statStock">0</div>
+          <div class="stat-note" id="statWarehouseCount">2 depoda toplam</div>
+        </div>
+        <div class="card kpi-card k-purple">
+          <div class="kpi-top"><span class="stat-label">Envanter Değeri</span><span class="kpi-icon">💰</span></div>
+          <div class="stat-value" id="statValue">₺0</div>
+          <div class="stat-note">Toplam maliyet bazlı</div>
+        </div>
+        <div class="card kpi-card k-red">
+          <div class="kpi-top"><span class="stat-label">Kritik Stok</span><span class="kpi-icon">⚠️</span></div>
+          <div class="stat-value" id="statLow">0</div>
+          <div class="stat-note">Min. seviye altı / eşiği</div>
+        </div>
+        <div class="card kpi-card k-amber">
+          <div class="kpi-top"><span class="stat-label">Bugünkü İşlem</span><span class="kpi-icon">⚡</span></div>
+          <div class="stat-value" id="statMoves">0</div>
+          <div class="stat-note">Kaydedilen hareket</div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-bottom:16px">
+        <div class="panel-head">
+          <h2>Depo Bazlı Stok Dağılımı</h2>
+          <span class="muted" style="font-size:12.5px" id="warehouseDistSummary"></span>
+        </div>
+        <div id="warehouseDistBar"></div>
+      </div>
+
+      <div class="content-grid">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Son stok hareketleri</h2>
+            <button type="button" class="secondary small" data-goto="history">Tümünü gör</button>
+          </div>
+          <div class="table-wrap" id="recentTable"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Kritik stok &amp; SKT uyarıları</h2>
+            <span class="pill red" id="alertBadgeCount">0 uyarı</span>
+          </div>
+          <div id="lowList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÜRÜNLER & DEPOLAR -->
+    <section id="page-products" class="hidden">
+      <div class="panel" style="margin-bottom:16px">
+        <div class="panel-head">
+          <h2>Depo lokasyonları</h2>
+          <span class="pill blue" id="whCountPill">0 depo</span>
+        </div>
+        <div id="warehouseTags" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"></div>
+        <form id="warehouseForm" class="privileged-only" style="display:flex;gap:8px;max-width:440px" novalidate>
+          <input id="newWarehouseName" placeholder="Yeni depo adı (Örn: Soğuk Hava Deposu)">
+          <button type="submit" class="small">+ Depo Ekle</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Ürün kataloğu</h2>
+          <div class="actions">
+            <button type="button" class="secondary small" id="loadDemoBtn">Demo Verisi Yükle</button>
+            <button type="button" class="secondary small" id="exportCsvBtn">Excel (CSV) İndir</button>
+            <button type="button" class="secondary small" id="exportJsonBtn">JSON Yedek</button>
+            <label class="secondary small" style="display:inline-flex;align-items:center;padding:7px 11px;border-radius:9px;background:#eef2f7;color:#1e293b;font-weight:650;font-size:13px;cursor:pointer">
+              JSON Yükle
+              <input type="file" id="importJsonInput" accept=".json" class="hidden">
+            </label>
+            <button type="button" id="addProductBtn" class="privileged-only">+ Yeni Ürün</button>
+          </div>
+        </div>
+        <div class="toolbar">
+          <div class="input-with-btn" style="flex:1;min-width:240px;max-width:480px">
+            <input id="productSearch" placeholder="Ürün adı, kodu veya raf koduyla ara...">
+            <button type="button" class="secondary small" data-scan-target="productSearch">📷 Barkod</button>
+          </div>
+        </div>
+        <div class="table-wrap" id="productsTable"></div>
+      </div>
+    </section>
+
+    <!-- STOK İŞLEMİ & MAL KABUL SEPETİ -->
+    <section id="page-transaction" class="hidden">
+      <div class="content-grid">
+        <div class="panel">
+          <h2>Stok giriş / çıkış işlemi</h2>
+          <form id="transactionForm" novalidate>
+            <div class="form-grid">
+              <div class="field"><label for="txType">İşlem türü</label><select id="txType"><option value="Giriş">Stok girişi (+)</option><option value="Çıkış">Stok çıkışı (-)</option></select></div>
+              <div class="field"><label for="txWarehouse">Depo</label><select id="txWarehouse"></select></div>
+              <div class="field full">
+                <label for="txProduct">Ürün (Barkod okutarak seçebilirsiniz)</label>
+                <div class="input-with-btn">
+                  <select id="txProduct"></select>
+                  <button type="button" class="secondary small" data-scan-target="txProduct">📷 Okut</button>
+                </div>
+              </div>
+              <div class="field"><label for="txQty">Miktar</label><input id="txQty" type="number" min="0" step="any" placeholder="Örn: 10"></div>
+              <div class="field"><label for="txNote">İrsaliye / Açıklama</label><input id="txNote" placeholder="İrsaliye no veya açıklama"></div>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="secondary" id="addToCartBtn">+ Sepete Ekle (Toplu)</button>
+              <button type="submit">Tek İşlemi Kaydet</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Mal kabul / Sevkiyat sepeti</h2>
+            <span class="pill blue" id="cartCount">0 kalem</span>
+          </div>
+          <p class="muted" style="font-size:13px;margin-top:0">Aynı sevkiyattaki birden fazla ürünü sepete ekleyip tek onayda kaydedebilirsiniz.</p>
+          <div id="cartList"></div>
+          <div id="cartFooter" class="hidden" style="margin-top:14px">
+            <div class="field"><label for="cartNote">Ortak irsaliye / sevkiyat notu</label><input id="cartNote" placeholder="Örn: İrsaliye #2026-412"></div>
+            <div class="form-actions">
+              <button type="button" class="danger small" id="clearCartBtn">Sepeti Temizle</button>
+              <button type="button" class="success-btn" id="commitCartBtn">Tüm Sepeti Kaydet</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEPO TRANSFERİ -->
+    <section id="page-transfer" class="hidden">
+      <div class="panel" style="max-width:780px">
+        <h2>Depolar arası transfer</h2>
+        <form id="transferForm" novalidate>
+          <div class="form-grid">
+            <div class="field full">
+              <label for="trProduct">Ürün</label>
+              <div class="input-with-btn">
+                <select id="trProduct"></select>
+                <button type="button" class="secondary small" data-scan-target="trProduct">📷 Okut</button>
+              </div>
+            </div>
+            <div class="field"><label for="trFrom">Kaynak depo</label><select id="trFrom"></select></div>
+            <div class="field"><label for="trTo">Hedef depo</label><select id="trTo"></select></div>
+            <div class="field"><label for="trQty">Miktar</label><input id="trQty" type="number" min="0" step="any" placeholder="Transfer miktarı"></div>
+            <div class="field"><label for="trNote">Açıklama</label><input id="trNote" placeholder="İsteğe bağlı"></div>
+          </div>
+          <div class="form-actions"><button type="submit">Transferi kaydet</button></div>
+        </form>
+        <h2 style="margin-top:20px">Transfer durumu</h2>
+        <div id="pendingList"></div>
+      </div>
+    </section>
+
+    <!-- HAREKET GEÇMİŞİ -->
+    <section id="page-history" class="hidden">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Stok hareket &amp; denetim geçmişi</h2>
+          <span class="pill blue" id="historyCount">0 kayıt</span>
+        </div>
+        <div class="filter-bar">
+          <input id="histSearch" placeholder="Ürün, kod, personel veya açıklama ara...">
+          <select id="histType">
+            <option value="">Tüm işlemler</option>
+            <option value="Giriş">Giriş</option>
+            <option value="Çıkış">Çıkış</option>
+            <option value="Transfer">Transfer</option>
+            <option value="Sayım">Sayım</option>
+            <option value="Sistem">Sistem / Denetim</option>
+          </select>
+          <select id="histWarehouse"><option value="">Tüm depolar</option></select>
+          <input id="histFrom" type="date" title="Başlangıç tarihi">
+          <input id="histTo" type="date" title="Bitiş tarihi">
+        </div>
+        <div class="table-wrap" id="historyTable"></div>
+      </div>
+    </section>
+
+    <!-- ANALİZ & RAPORLAR -->
+    <section id="page-analytics" class="hidden">
+      <div class="content-grid" style="margin-bottom:16px">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>ABC Envanter Değer Analizi</h2>
+            <span class="pill purple">Pareto (80/15/5)</span>
+          </div>
+          <p class="muted" style="font-size:13px;margin-top:0">Ürünlerin toplam stok değerine göre önem sınıflandırması (A: En yüksek %80 değer, B: Sonraki %15, C: Kalan %5).</p>
+          <div class="table-wrap" id="abcTable"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <h2>SKT &amp; FIFO Öncelik Takibi</h2>
+            <span class="pill amber">Son Kullanma Tarihi</span>
+          </div>
+          <div id="sktList"></div>
+          <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+          <div class="panel-head">
+            <h2>Hareketsiz (Ölü) Stoklar</h2>
+            <span class="pill red">Son 30 Gün</span>
+          </div>
+          <div id="deadStockList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SAYIM / DÜZELTME -->
+    <section id="page-count" class="hidden">
+      <div class="panel" style="max-width:780px">
+        <h2>Sayım / stok düzeltme</h2>
+        <div class="alert">Bu işlem mevcut stok miktarını fiziksel sayım sonucuna göre günceller. Sayım düzeltmesini yalnızca depo sorumlusu veya vekili yapabilir; yetki sunucuda doğrulanır.</div>
+        <form id="countForm" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="countProduct">Ürün</label>
+              <div class="input-with-btn">
+                <select id="countProduct"></select>
+                <button type="button" class="secondary small" data-scan-target="countProduct">📷 Okut</button>
+              </div>
+            </div>
+            <div class="field"><label for="countWarehouse">Depo</label><select id="countWarehouse"></select></div>
+            <div class="field"><label for="countQty">Fiziksel sayım miktarı</label><input id="countQty" type="number" min="0" step="any" placeholder="0"></div>
+            <div class="field"><label for="countNote">Sayım açıklaması</label><input id="countNote" placeholder="Sayım farkı nedeni"></div>
+          </div>
+          <div class="diff-box" id="countPreviewBox">
+            <span>Sistem stoğu: <b id="countSysQty">0</b></span>
+            <span>Sayım farkı: <b id="countDiffBadge" class="pill">0 (Eşit)</b></span>
+          </div>
+          <div class="form-actions"><button type="submit">Sayımı kaydet</button></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- PERSONELLER & YETKİ YÖNETİMİ -->
+    <section id="page-staff" class="hidden">
+      <div class="panel" style="margin-bottom:16px">
+        <div class="panel-head">
+          <h2>Yeni personel kaydı</h2>
+          <span class="pill blue">Tek Sorumlu Kuralı Aktif</span>
+        </div>
+        <div class="alert info" id="singleManagerInfo">
+          Sistemde aynı anda yalnızca <b>1 Depo Sorumlusu</b> bulunur. Yeni eklenen kişiler <b>Depo Personeli</b> (varsayılan şifre: <b>1234</b>) olarak kaydedilir. İzinde yedekleme için aşağıdan <b>Vekalet</b> verebilir veya görevi devredebilirsiniz.
+        </div>
+        <form id="staffForm" novalidate>
+          <div class="form-grid">
+            <div class="field"><label for="staffFirst">Adı</label><input id="staffFirst" placeholder="Örn: Mehmet"></div>
+            <div class="field"><label for="staffLast">Soyadı</label><input id="staffLast" placeholder="Örn: Demir"></div>
+            <div class="field"><label for="staffId">Personel ID (Giriş kodu)</label><input id="staffId" autocomplete="off" autocapitalize="none" placeholder="Örn: P006"></div>
+            <div class="field"><label for="staffEmail">E-posta (Giriş hesabı)</label><input id="staffEmail" type="email" autocomplete="email" placeholder="personel@ornek.com"></div>
+            <div class="field"><label for="staffPassword">İlk giriş şifresi</label><input id="staffPassword" type="password" minlength="8" autocomplete="new-password" placeholder="En az 8 karakter"></div>
+            <div class="field">
+              <label for="staffShift">Çalışma Vardiyası</label>
+              <select id="staffShift">
+                <option value="Gündüz (08:00-17:00)">Gündüz (08:00-17:00)</option>
+                <option value="Akşam (16:00-00:00)">Akşam (16:00-00:00)</option>
+                <option value="Gece (00:00-08:00)">Gece (00:00-08:00)</option>
+              </select>
+            </div>
+            <div class="field"><label for="staffPhone">Telefon numarası</label><input id="staffPhone" type="tel" placeholder="05XX XXX XX XX"></div>
+            <div class="field"><label for="staffAge">Yaş</label><input id="staffAge" type="number" min="16" max="100" step="1" placeholder="25"></div>
+            <div class="field"><label for="staffGender">Cinsiyet</label><select id="staffGender"><option value="">Seçiniz</option><option>Kadın</option><option>Erkek</option><option>Belirtmek istemiyor</option></select></div>
+          </div>
+          <div class="form-actions"><button type="submit">Personeli kaydet</button></div>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head" style="flex-wrap:wrap;gap:10px">
+          <h2>Kayıtlı ekip ve yetki durumu</h2>
+          <span class="pill blue" id="staffCount">0 kişi</span>
+          <button type="button" class="amber-btn small" id="adminResetAllPasswords">Beş hesabın şifresini yenile</button>
+        </div>
+        <div class="alert info hidden" id="adminResetResult" style="white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0"></div>
+        <div class="form-actions hidden" id="adminResetCopyWrap" style="margin:0 0 12px">
+          <button type="button" class="secondary small" id="adminResetCopy">Şifre listesini kopyala</button>
+        </div>
+        <div class="table-wrap" id="staffTable"></div>
+      </div>
+    </section>
+
+    <!-- AYARLAR -->
+    <section id="page-settings" class="hidden">
+      <div class="panel" style="max-width:680px">
+        <h2>Hesap ayarları</h2>
+        <p class="muted">Şifrenizi buradan güncelleyebilirsiniz. Güvenlik amacıyla kurtarma sorusu ilk girişte bir kez belirlenir.</p>
+        <form id="settingsForm" novalidate>
+          <div class="form-grid">
+            <div class="field full">
+              <label for="settingsCurrentPass">Mevcut şifre</label>
+              <div class="pw-wrap">
+                <input id="settingsCurrentPass" type="password" autocomplete="current-password">
+                <button type="button" class="pw-toggle" data-toggle-pw="settingsCurrentPass" aria-label="Şifreyi göster"></button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="settingsNewPass">Yeni şifre</label>
+              <div class="pw-wrap">
+                <input id="settingsNewPass" type="password" autocomplete="new-password">
+                <button type="button" class="pw-toggle" data-toggle-pw="settingsNewPass" aria-label="Şifreyi göster"></button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="settingsNewPass2">Yeni şifre tekrar</label>
+              <div class="pw-wrap">
+                <input id="settingsNewPass2" type="password" autocomplete="new-password">
+                <button type="button" class="pw-toggle" data-toggle-pw="settingsNewPass2" aria-label="Şifreyi göster"></button>
+              </div>
+            </div>
+          </div>
+          <div class="form-actions"><button type="submit">Şifreyi değiştir</button></div>
+        </form>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ÜRÜN EKLE / DÜZENLE MODALI -->
+<div id="productModal" class="modal-overlay hidden">
+  <form id="productForm" class="modal-card" novalidate>
+    <div class="panel-head">
+      <h2 id="productModalTitle">Yeni ürün</h2>
+      <button type="button" class="secondary small" id="closeProductModal">Kapat</button>
+    </div>
+    <input type="hidden" id="editProductId">
+    <div class="form-grid">
+      <div class="field"><label for="pCode">Ürün / Barkod Kodu</label><input id="pCode" placeholder="PRD-009"></div>
+      <div class="field"><label for="pShelf">Raf / Koridor Kodu</label><input id="pShelf" placeholder="A-01-3"></div>
+      <div class="field full"><label for="pName">Ürün adı</label><input id="pName" placeholder="Örn: Endüstriyel Rulman"></div>
+      <div class="field"><label for="pUnit">Birim</label><select id="pUnit"><option>Adet</option><option>Koli</option><option>Kg</option><option>Litre</option><option>Metre</option></select></div>
+      <div class="field"><label for="pMin">Kritik stok seviyesi</label><input id="pMin" type="number" min="0" step="any" value="10"></div>
+      <div class="field"><label for="pCost">Birim maliyet (₺)</label><input id="pCost" type="number" min="0" step="0.01" value="0"></div>
+      <div class="field"><label for="pExpiry">Son kullanma tarihi (SKT)</label><input id="pExpiry" type="date"></div>
+      <div class="field full" id="pInitQtyWrap"><label for="pQty">Ana depo başlangıç miktarı</label><input id="pQty" type="number" min="0" step="any" value="0"></div>
+    </div>
+    <button type="submit" style="width:100%;margin-top:14px">Ürünü kaydet</button>
+  </form>
+</div>
+
+<!-- VEKALET (İZİN / YEDEKLEME) MODALI -->
+<div id="delegateModal" class="modal-overlay hidden">
+  <form id="delegateForm" class="modal-card" novalidate>
+    <div class="panel-head">
+      <h2>Geçici Vekalet Tanımla</h2>
+      <button type="button" class="secondary small" id="closeDelegateModal">Kapat</button>
+    </div>
+    <p class="muted" style="font-size:13px;margin-top:0">İzin veya hastalık durumunda seçilen personele belirtilen tarihe kadar sayım, ürün yönetimi ve şifre sıfırlama yetkisi verilir.</p>
+    <input type="hidden" id="delegateUserId">
+    <div class="field"><label>Vekil Personel</label><input id="delegateUserName" disabled></div>
+    <div class="field" style="margin-top:12px"><label for="delegateUntil">Vekalet bitiş tarihi</label><input id="delegateUntil" type="date"></div>
+    <button type="submit" class="amber-btn" style="width:100%;margin-top:14px">Vekaleti Başlat</button>
+  </form>
+</div>
+
+<!-- BARKOD TARAMA MODALI -->
+<div id="scanModal" class="modal-overlay hidden">
+  <div class="modal-card">
+    <div class="panel-head">
+      <h2>Kamera ile Barkod / QR Okut</h2>
+      <button type="button" class="secondary small" id="closeScanModal">Kapat</button>
+    </div>
+    <div id="scanVideoWrap" style="position:relative;border-radius:14px;overflow:hidden;background:#0f172a;aspect-ratio:4/3;display:grid;place-items:center">
+      <video id="scanVideo" autoplay playsinline muted style="width:100%;height:100%;object-fit:cover"></video>
+      <div style="position:absolute;inset:18%;border:2px solid #38bdf8;border-radius:12px;pointer-events:none"></div>
+    </div>
+    <p id="scanStatus" class="muted" style="font-size:13px;margin:10px 0">Kamera başlatılıyor...</p>
+    <div class="input-with-btn">
+      <input id="manualBarcodeInput" placeholder="Veya barkod / ürün kodunu elle yazın...">
+      <button type="button" id="applyManualBarcodeBtn">Uygula</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+  const STORAGE_KEY = "depotakip_pro_v24";
+  const $=id=>document.getElementById(id);
+
+  // Supabase bağlantısı: Publishable key tarayıcıda kullanılmak üzere tasarlanmıştır.
+  const SUPABASE_URL = "https://bkxdfkpyjhpihsjktpsl.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_NY2EbaYV8HBneiBss9pmIA_bjtRT8LS";
+  const supabaseClient = window.supabase?.createClient
+    ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
+    : null;
+  const AUTH_EMAIL_BY_CODE = {
+    P001: "staffemirhan2026@gmail.com",
+    P002: "manageremirhan@gmail.com",
+    P003: "depocuahmet@gmail.com",
+    P004: "efelo0909@gmail.com",
+    P005: "eyosah@gmail.com"
+  };
+  let cloudMode = false;
+  let cloudWarehouseRows = [];
+  let cloudProfileRows = [];
+
+  function cloudErrorMessage(error){
+    return error?.message || error?.details || "Supabase bağlantısında beklenmeyen bir hata oluştu.";
+  }
+
+  function getWarehouseId(name){
+    const row=cloudWarehouseRows.find(w=>w.name===name);
+    return row?.id ?? null;
+  }
+
+  async function refreshCloudState(){
+    const {data:authData,error:authError}=await supabaseClient.auth.getUser();
+    if(authError || !authData?.user) throw authError || new Error("Oturum bulunamadı.");
+    const {data:profile,error:profileError}=await supabaseClient.from("profiles").select("*").eq("id",authData.user.id).single();
+    if(profileError) throw profileError;
+    const account=await loadCloudData(authData.user,profile);
+    currentUser=account;
+    return account;
+  }
+
+  // Çift kayıt koruması: sonucu kesinleşmeyen işlem, tekrar denendiğinde aynı anahtarla gider.
+  const pendingKeys=new Map();
+  async function sendOnce(rpcName,params){
+    const sig=JSON.stringify([rpcName,params]);
+    if(!pendingKeys.has(sig)) pendingKeys.set(sig,crypto.randomUUID());
+    const {error}=await supabaseClient.rpc(rpcName,{...params,p_idempotency_key:pendingKeys.get(sig)});
+    // Anahtar zaten kayıtlıysa önceki deneme başarılı olmuş demektir.
+    if(error && !/idempoten/i.test((error.message||"")+(error.details||""))) throw error;
+    pendingKeys.delete(sig);
+    try{ await refreshCloudState(); render(); }
+    catch(e){ alert("İşlem KAYDEDİLDİ ancak ekran yenilenemedi. Tekrar girmeyin, sayfayı yenileyin."); }
+  }
+
+  let busy=false;
+  function guard(fn){
+    return async e=>{
+      e.preventDefault();
+      if(busy) return;
+      busy=true;
+      const btns=document.querySelectorAll("#transactionForm button,#transferForm button,#countForm button,#commitCartBtn,#clearCartBtn");
+      btns.forEach(b=>b.disabled=true);
+      try{ await fn(e); }
+      finally{ busy=false; btns.forEach(b=>b.disabled=false); }
+    };
+  }
+
+  async function runStockTransaction(productId,type,quantity,sourceName,targetName,description){
+    const sourceId=sourceName?getWarehouseId(sourceName):null;
+    const targetId=targetName?getWarehouseId(targetName):null;
+    await sendOnce("process_stock_transaction",{
+      p_type:type,
+      p_product_id:productId,
+      p_quantity:quantity,
+      p_from_warehouse_id:sourceId,
+      p_to_warehouse_id:targetId,
+      p_description:description||""
+    });
+  }
+
+  async function runStockCount(productId,warehouseName,countedQuantity,description){
+    await sendOnce("process_stock_count",{
+      p_product_id:productId,
+      p_warehouse_id:getWarehouseId(warehouseName),
+      p_counted_quantity:countedQuantity,
+      p_description:description||""
+    });
+  }
+
+  async function loadCloudData(authUser, profile){
+    const [whRes, prodRes, stockRes, txRes, profilesRes] = await Promise.all([
+      supabaseClient.from("warehouses").select("*").order("id"),
+      supabaseClient.from("products").select("*").order("id"),
+      supabaseClient.from("stock").select("*"),
+      supabaseClient.from("stock_transactions").select("*").order("created_at", {ascending:false}),
+      supabaseClient.from("profiles").select("*")
+    ]);
+    for(const r of [whRes,prodRes,stockRes,txRes,profilesRes]) if(r.error) throw r.error;
+
+    cloudWarehouseRows = whRes.data || [];
+    cloudProfileRows = profilesRes.data || [];
+    const warehouseName = new Map(cloudWarehouseRows.map(w=>[String(w.id),w.name]));
+    const stockByProduct = new Map();
+    for(const row of (stockRes.data||[])){
+      if(!stockByProduct.has(String(row.product_id))) stockByProduct.set(String(row.product_id),{});
+      const whName=warehouseName.get(String(row.warehouse_id));
+      if(whName) stockByProduct.get(String(row.product_id))[whName]=Number(row.quantity)||0;
+    }
+    const products=(prodRes.data||[]).map(p=>({
+      id:p.id,code:p.code,name:p.name,shelf:p.shelf_code||"",unit:p.unit,
+      min:Number(p.min_stock)||0,cost:Number(p.unit_cost)||0,expiry:p.expiry_date||"",
+      stock:Object.fromEntries(cloudWarehouseRows.map(w=>[w.name,stockByProduct.get(String(p.id))?.[w.name]||0]))
+    }));
+    const users=cloudProfileRows.map(u=>{
+      const full=(u.full_name||[u.first_name,u.last_name].filter(Boolean).join(" ")||u.personnel_code||"").trim();
+      const parts=full.split(/\s+/);
+      return {
+        id:u.personnel_code||u.id,firstName:u.first_name||parts[0]||"",lastName:u.last_name||(parts.slice(1).join(" ")||""),
+        role:u.role,shift:u.shift||"Gündüz",phone:u.phone||"",age:u.age||null,gender:u.gender||"",
+        active:u.is_active!==false,delegateUntil:u.delegate_until||"",email:u.email||"",userRef:u
+      };
+    });
+    const history=(txRes.data||[]).map(t=>{
+      const prod=products.find(p=>String(p.id)===String(t.product_id));
+      const src=warehouseName.get(String(t.from_warehouse_id))||"";
+      const dst=warehouseName.get(String(t.to_warehouse_id))||"";
+      const person=cloudProfileRows.find(u=>u.id===t.performed_by);
+      const personName=person?.full_name||[person?.first_name,person?.last_name].filter(Boolean).join(" ")||"Personel";
+      const type=t.transaction_type;
+      return {
+        id:t.id,type,productId:t.product_id,
+        reversed:(t.description||"").startsWith("Ters kayıt")||(txRes.data||[]).some(r=>(r.description||"").includes("[iptal:"+t.id+"]")),
+        code:prod?.code||"-",name:prod?.name||"Silinmiş ürün",qty:Number(t.quantity)||0,
+        warehouse:type==="Giriş"?(dst||src||"-"):(src||dst||"-"),
+        note:t.description||"",extra:type==="Transfer"&&dst?"→ "+dst:"",user:personName,shift:person?.shift||"-",date:t.created_at
+      };
+    });
+    data={warehouses:cloudWarehouseRows.map(w=>w.name),products,history,users,transfers:[]};
+    const {data:managerFlag,error:managerError}=await supabaseClient.rpc("is_manager");
+    if(managerError) throw managerError;
+    const me=cloudProfileRows.find(u=>u.id===authUser.id)||profile;
+    const full=(me.full_name||[me.first_name,me.last_name].filter(Boolean).join(" ")||me.personnel_code||"").trim();
+    return {
+      id:me.personnel_code||me.id,authId:authUser.id,role:me.role,name:full,
+      label:me.role==="manager"?"Depo Sorumlusu":(managerFlag?"Depo Personeli (Vekil Yetkili)":"Depo Personeli"),
+      shift:me.shift||"Gündüz",userRef:{...me,delegated:!!managerFlag&&me.role!=="manager"},delegated:!!managerFlag&&me.role!=="manager"
+    };
+  }
+
+  // Tarayıcı localStorage erişilebilirlik testi (iOS Safari file:// veya gizli sekme koruması)
+  let canPersist = false;
+  try {
+    const testKey = "__dt_test__";
+    window.localStorage.setItem(testKey, "1");
+    window.localStorage.removeItem(testKey);
+    canPersist = true;
+  } catch (e) {
+    canPersist = false;
+  }
+
+  function createDemoData(){
+    const now = Date.now();
+    const day = 86400000;
+    const isoDaysFromNow = d => new Date(now + d * day).toISOString().slice(0, 10);
+    const isoHoursAgo = h => new Date(now - h * 3600000).toISOString();
+    const isoDaysAgo = d => new Date(now - d * day).toISOString();
+
+    return {
+      warehouses: ["Ana Depo", "Yedek Depo"],
+      products: [
+        {id:101,code:"PRD-001",name:"6204-2RS Endüstriyel Rulman",shelf:"A-01-1",unit:"Adet",min:20,cost:145,expiry:"",stock:{"Ana Depo":65,"Yedek Depo":25}},
+        {id:102,code:"PRD-002",name:"M8x40 Paslanmaz Civata (100'lü)",shelf:"A-02-4",unit:"Koli",min:15,cost:320,expiry:"",stock:{"Ana Depo":8,"Yedek Depo":4}},
+        {id:103,code:"PRD-003",name:"Epoksi Reçine Sertleştirici",shelf:"B-01-2",unit:"Litre",min:10,cost:480,expiry:isoDaysFromNow(9),stock:{"Ana Depo":14,"Yedek Depo":6}},
+        {id:104,code:"PRD-004",name:"50cm Endüstriyel Streç Film",shelf:"C-03-1",unit:"Adet",min:25,cost:195,expiry:"",stock:{"Ana Depo":42,"Yedek Depo":18}},
+        {id:105,code:"PRD-005",name:"ISO VG 46 Hidrolik Sistem Yağı",shelf:"B-04-1",unit:"Litre",min:30,cost:210,expiry:isoDaysFromNow(180),stock:{"Ana Depo":18,"Yedek Depo":5}},
+        {id:106,code:"PRD-006",name:"1x16mm Bakır Topraklama Kablosu",shelf:"D-01-2",unit:"Metre",min:100,cost:68,expiry:"",stock:{"Ana Depo":340,"Yedek Depo":120}},
+        {id:107,code:"PRD-007",name:"Nitril Kaplı İş Eldiveni (L)",shelf:"C-01-3",unit:"Adet",min:40,cost:42,expiry:isoDaysFromNow(5),stock:{"Ana Depo":30,"Yedek Depo":10}},
+        {id:108,code:"PRD-008",name:"EP400 Kauçuk Konveyör Kayışı",shelf:"D-05-1",unit:"Metre",min:10,cost:1250,expiry:"",stock:{"Ana Depo":22,"Yedek Depo":0}}
+      ],
+      history: [
+        {id:1,type:"Giriş",code:"PRD-001",name:"6204-2RS Endüstriyel Rulman",qty:30,warehouse:"Ana Depo",note:"İrsaliye #2026-108",extra:"",user:"sorumlu",shift:"Gündüz",date:isoHoursAgo(2)},
+        {id:2,type:"Çıkış",code:"PRD-002",name:"M8x40 Paslanmaz Civata (100'lü)",qty:6,warehouse:"Ana Depo",note:"Montaj Hattı-2 talebi",extra:"",user:"Ahmet Yılmaz",shift:"Gündüz (08:00-17:00)",date:isoHoursAgo(4)},
+        {id:3,type:"Transfer",code:"PRD-004",name:"50cm Endüstriyel Streç Film",qty:10,warehouse:"Ana Depo",note:"Sevkiyat alanı takviyesi",extra:"→ Yedek Depo",user:"Ahmet Yılmaz",shift:"Gündüz (08:00-17:00)",date:isoHoursAgo(5)},
+        {id:4,type:"Sayım",code:"PRD-005",name:"ISO VG 46 Hidrolik Sistem Yağı",qty:2,warehouse:"Ana Depo",note:"Haftalık tank kontrolü",extra:"(20 → 18)",user:"sorumlu",shift:"Gündüz",date:isoDaysAgo(3)},
+        {id:5,type:"Giriş",code:"PRD-008",name:"EP400 Kauçuk Konveyör Kayışı",qty:22,warehouse:"Ana Depo",note:"Yedek parça stoğu",extra:"",user:"sorumlu",shift:"Gündüz",date:isoDaysAgo(46)}
+      ],
+      users: [
+        {
+          id:"ahmet",firstName:"Ahmet",lastName:"Yılmaz",role:"staff",
+          shift:"Gündüz (08:00-17:00)",phone:"0532 410 22 11",age:27,gender:"Erkek",
+          address:"Merkezefendi / Denizli",password:"1234",
+          recoveryQuestion:"Doğduğunuz şehir neresidir?",recoveryAnswer:"Denizli",
+          resetRequested:false,active:true,delegateUntil:""
+        }
+      ]
+    };
+  }
+
+  function loadData(){
+    if(!canPersist) return createDemoData();
+    try{
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if(!raw){
+        const demo = createDemoData();
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(demo));
+        return demo;
+      }
+      const d = JSON.parse(raw);
+      return {
+        warehouses: Array.isArray(d.warehouses) && d.warehouses.length ? d.warehouses : ["Ana Depo", "Yedek Depo"],
+        products: Array.isArray(d.products) ? d.products : [],
+        history: Array.isArray(d.history) ? d.history : [],
+        users: Array.isArray(d.users) ? d.users : [],
+        transfers: Array.isArray(d.transfers) ? d.transfers : []
+      };
+    }catch(e){
+      return createDemoData();
+    }
+  }
+
+  let data = loadData();
+  let currentUser = null;
+  let pendingFirstLoginUser = null;
+  let verifiedRecoveryUser = null;
+  let txCart = [];
+  let scanStream = null;
+  let scanTimer = null;
+  let scanTargetId = null;
+  let loginLock = false;
+
+  function clean(o){
+    for(const k in o){
+      if(typeof o[k]==="string" && !["password","recoveryAnswer"].includes(k)) o[k]=o[k].replace(/[<>"`]/g,"");
+      else if(o[k] && typeof o[k]==="object") clean(o[k]);
+    }
+    return o;
+  }
+  const num=v=>Math.round((+v||0)*100)/100;
+  const badQty=(p,q)=>["Adet","Koli"].includes(p.unit) && q%1!==0;
+  const isMgr=()=>currentUser?.role==="manager";
+  // Sorumlu her transferi onaylar; vekil kendi gönderdiğini onaylayamaz
+  const canReceive=t=>isMgr() || (isPrivileged(currentUser) && t.byId!==currentUser.id);
+  let lastOp="",lastAt=0;
+  function notDouble(key){
+    if(key===lastOp && Date.now()-lastAt<10000 && !confirm("Aynı işlem az önce kaydedildi. Tekrar kaydedilsin mi?")) return false;
+    lastOp=key; lastAt=Date.now(); return true;
+  }
+  clean(data);
+
+  function save(){
+    clean(data);
+    if(cloudMode) return;
+    if(!canPersist) return;
+    try{
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }catch(e){ alert("Kayıt yapılamadı! JSON yedeği alın ve tekrar deneyin."); }
+  }
+
+  // Yetki ve Tek Sorumlu Yardımcıları
+  function hasRealManager(){
+    return (data.users || []).some(u => u.role === "manager" && u.active !== false);
+  }
+  function isDelegationActive(u){
+    if(!u || !u.delegateUntil) return false;
+    const today = new Date().toISOString().slice(0, 10);
+    return u.delegateUntil >= today;
+  }
+  function isPrivileged(account){
+    if(!account) return false;
+    if(account.role === "manager" || account.delegated || account.userRef?.delegated) return true;
+    if(account.userRef && isDelegationActive(account.userRef)) return true;
+    return false;
+  }
+
+  const EYE_OPEN=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`;
+  const EYE_CLOSED=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`;
+
+  function resetPasswordFields(){
+    document.querySelectorAll("[data-toggle-pw]").forEach(btn=>{
+      const inp=$(btn.dataset.togglePw);
+      if(inp) inp.type="password";
+      btn.innerHTML=EYE_OPEN;
+      btn.setAttribute("aria-label","Şifreyi göster");
+    });
+  }
+
+  document.addEventListener("click",e=>{
+    const btn=e.target.closest("[data-toggle-pw]");
+    if(!btn) return;
+    const inp=$(btn.dataset.togglePw);
+    if(!inp) return;
+    const show=inp.type==="password";
+    inp.type=show?"text":"password";
+    btn.innerHTML=show?EYE_CLOSED:EYE_OPEN;
+    btn.setAttribute("aria-label",show?"Şifreyi gizle":"Şifreyi göster");
+  });
+
+  function toast(msg){
+    const el=document.createElement("div");
+    el.className="toast";
+    el.textContent=msg;
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),3200);
+  }
+
+  function showInlineError(elId, msg){
+    const el=$(elId);
+    if(!el) return;
+    if(!msg){ el.classList.add("hidden"); el.textContent=""; return; }
+    el.textContent=msg;
+    el.classList.remove("hidden");
+  }
+
+  const totalStock=p=>num(Object.values(p.stock||{}).reduce((a,b)=>a+(+b||0),0));
+  const fmtDate=d=>new Date(d).toLocaleString("tr-TR",{dateStyle:"short",timeStyle:"short"});
+  const fmtMoney=v=>"₺"+Number(v||0).toLocaleString("tr-TR",{maximumFractionDigits:0});
+
+  function daysUntil(dateStr){
+    if(!dateStr) return null;
+    const target=new Date(dateStr+"T23:59:59");
+    return Math.ceil((target - new Date())/86400000);
+  }
+
+  function log(type,p,qty,warehouse,note,extra=""){
+    data.history.unshift({
+      id:Date.now()+Math.random(),
+      type,
+      code:p.code||"-",
+      name:p.name||"-",
+      qty,
+      warehouse:warehouse||"-",
+      note:note||"",
+      extra:extra||"",
+      user:currentUser?currentUser.name:"Sistem",
+      shift:currentUser?currentUser.shift:"-",
+      date:new Date().toISOString()
+    });
+    save();
+  }
+
+  function closeMobileMenu(){
+    $("nav").classList.remove("open");
+    $("menuToggle").setAttribute("aria-expanded","false");
+    $("menuToggle").setAttribute("aria-label","Menüyü aç");
+    $("menuToggle").textContent="☰";
+  }
+
+  function setPage(page){
+    document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+    const target=$("page-"+page);
+    if(target) target.classList.remove("hidden");
+    document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+    const titles={
+      dashboard:"Genel Bakış",products:"Ürünler & Depolar",transaction:"Stok İşlemi",
+      transfer:"Depo Transferi",history:"Hareket Geçmişi",analytics:"Analiz & Raporlar",
+      count:"Sayım / Düzeltme",staff:"Personeller & Yetki",settings:"Ayarlar"
+    };
+    $("pageTitle").textContent=titles[page]||"DepoTakip";
+    closeMobileMenu();
+    resetPasswordFields();
+    render();
+  }
+
+  function table(rows,headers){
+    if(!rows.length) return '<div class="empty">Henüz kayıt bulunmuyor.</div>';
+    return '<table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join("")+'</tr></thead><tbody>'+rows.join("")+'</tbody></table>';
+  }
+
+  function refreshSelects(){
+    const prodOpts=data.products.map(p=>`<option value="${p.id}">${p.code} — ${p.name} (Top: ${totalStock(p)} ${p.unit})</option>`).join("");
+    ["txProduct","trProduct","countProduct"].forEach(id=>{
+      if($(id)){
+        const prev=$(id).value;
+        $(id).innerHTML=prodOpts;
+        if(prev && data.products.some(p=>String(p.id)===prev)) $(id).value=prev;
+      }
+    });
+
+    const whOpts=data.warehouses.map(w=>`<option value="${w}">${w}</option>`).join("");
+    ["txWarehouse","trFrom","trTo","countWarehouse"].forEach(id=>{
+      if($(id)){
+        const prev=$(id).value;
+        $(id).innerHTML=whOpts;
+        if(prev && data.warehouses.includes(prev)) $(id).value=prev;
+      }
+    });
+    if($("trTo") && data.warehouses.length>1 && $("trFrom").value===$("trTo").value){
+      $("trTo").value=data.warehouses[1];
+    }
+
+    if($("histWarehouse")){
+      const prevH=$("histWarehouse").value;
+      $("histWarehouse").innerHTML='<option value="">Tüm depolar</option>'+whOpts;
+      $("histWarehouse").value=prevH;
+    }
+    updateCountPreview();
+  }
+
+  function renderWarehouses(){
+    $("whCountPill").textContent=data.warehouses.length+" depo";
+    const priv=isPrivileged(currentUser);
+    $("warehouseTags").innerHTML=data.warehouses.map(w=>{
+      const whTotal=num(data.products.reduce((acc,p)=>acc+(+p.stock[w]||0),0));
+      const canDel=false;
+      return `<span class="pill blue" style="padding:6px 11px;font-size:12.5px">
+        🏭 ${w} (${whTotal})
+        ${canDel?`<button type="button" data-del-wh="${w}" style="background:transparent;color:var(--red);padding:0 0 0 6px;box-shadow:none;font-size:14px">×</button>`:""}
+      </span>`;
+    }).join("");
+  }
+
+  function renderProducts(){
+    const q=($("productSearch").value||"").trim().toLocaleLowerCase("tr-TR");
+    const priv=isPrivileged(currentUser);
+    const ps=data.products.filter(p=>(p.name+" "+p.code+" "+(p.shelf||"")).toLocaleLowerCase("tr-TR").includes(q));
+    $("productsTable").innerHTML=table(ps.map(p=>{
+      const tot=totalStock(p);
+      const val=tot*(+p.cost||0);
+      const whSplit=data.warehouses.map(w=>`${w}: <b>${p.stock[w]||0}</b>`).join(" · ");
+      const sktDays=daysUntil(p.expiry);
+      let sktBadge="";
+      if(p.expiry){
+        if(sktDays<0) sktBadge=`<span class="pill red">SKT Geçti</span>`;
+        else if(sktDays<=15) sktBadge=`<span class="pill amber">SKT: ${sktDays} gün</span>`;
+        else sktBadge=`<span class="code">SKT: ${p.expiry}</span>`;
+      }
+      return `<tr>
+        <td>
+          <div class="product-name">${p.name}</div>
+          <div class="code">${p.code} ${p.shelf?`· Raf: <b>${p.shelf}</b>`:""}</div>
+        </td>
+        <td><b>${tot} ${p.unit}</b><div class="code">${whSplit}</div></td>
+        <td>${p.min} ${p.unit}</td>
+        <td>${fmtMoney(p.cost)}<div class="code">Top: ${fmtMoney(val)}</div></td>
+        <td>
+          ${tot<=p.min?'<span class="pill red">Kritik</span>':'<span class="pill green">Normal</span>'}
+          <div style="margin-top:4px">${sktBadge}</div>
+        </td>
+        <td>${priv?`<div class="actions">
+          <button type="button" class="secondary small" data-edit-prod="${p.id}">Düzenle</button>
+          <button type="button" class="danger small" data-del-prod="${p.id}">Sil</button>
+        </div>`:'<span class="muted">-</span>'}</td>
+      </tr>`;
+    }),["Ürün / Raf","Stok Dağılımı","Min.","Maliyet","Durum / SKT","İşlem"]);
+  }
+
+  function renderHistory(target="historyTable",limit=0){
+    let list=data.history.slice();
+    if(!limit){
+      const q=($("histSearch")?.value||"").trim().toLocaleLowerCase("tr-TR");
+      const tp=$("histType")?.value||"";
+      const wh=$("histWarehouse")?.value||"";
+      const df=$("histFrom")?.value||"";
+      const dt=$("histTo")?.value||"";
+      list=list.filter(x=>{
+        if(tp && x.type!==tp) return false;
+        if(wh && x.warehouse!==wh && !(x.extra||"").includes(wh)) return false;
+        const dStr=new Date(x.date).toISOString().slice(0,10);
+        if(df && dStr<df) return false;
+        if(dt && dStr>dt) return false;
+        if(q && !(x.name+" "+x.code+" "+x.user+" "+(x.note||"")+" "+(x.shift||"")).toLocaleLowerCase("tr-TR").includes(q)) return false;
+        return true;
+      });
+      $("historyCount").textContent=list.length+" kayıt";
+    }else{
+      list=list.slice(0,limit);
+    }
+
+    const badgeCls=t=>t==="Giriş"?"green":t==="Çıkış"?"red":t==="Sistem"?"purple":"amber";
+    $(target).innerHTML=table(list.map(x=>`<tr>
+      <td>${fmtDate(x.date)}</td>
+      <td><span class="pill ${badgeCls(x.type)}">${x.type}</span></td>
+      <td><b>${x.name}</b><div class="code">${x.code}</div></td>
+      <td><b>${x.qty}</b></td>
+      <td>${x.warehouse||"-"} ${x.extra||""}</td>
+      <td>${x.note||'<span class="muted">-</span>'}${!limit && isPrivileged(currentUser) && !x.reversed && ["Giriş","Çıkış"].includes(x.type)?` <button type="button" class="secondary small" data-undo="${x.id}">Geri al</button>`:""}</td>
+      <td><b>${x.user}</b>${x.shift&&x.shift!=="-"?`<div class="code">${x.shift}</div>`:""}</td>
+    </tr>`),["Tarih","İşlem","Ürün","Miktar","Depo","Açıklama","Personel / Vardiya"]);
+  }
+
+  function renderCart(){
+    $("cartCount").textContent=txCart.length+" kalem";
+    if(!txCart.length){
+      $("cartList").innerHTML='<div class="empty" style="padding:20px">Sepet şu an boş. Soldaki formdan <b>+ Sepete Ekle</b> butonunu kullanabilirsiniz.</div>';
+      $("cartFooter").classList.add("hidden");
+      return;
+    }
+    $("cartFooter").classList.remove("hidden");
+    $("cartList").innerHTML=txCart.map((item,idx)=>`
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px;border:1px solid var(--line);border-radius:11px;margin-bottom:8px;background:#f8fafc">
+        <div>
+          <span class="pill ${item.type==="Giriş"?"green":"red"}">${item.type}</span>
+          <b style="margin-left:6px">${item.productName}</b>
+          <div class="code">${item.warehouse} · Miktar: <b>${item.qty}</b></div>
+        </div>
+        <button type="button" class="danger small" data-remove-cart="${idx}">Çıkar</button>
+      </div>
+    `).join("");
+  }
+
+  function renderAnalytics(){
+    // ABC Analizi
+    const items=data.products.map(p=>{
+      const val=totalStock(p)*(+p.cost||0);
+      return {...p,tot:totalStock(p),val};
+    }).sort((a,b)=>b.val-a.val);
+    const grandVal=items.reduce((a,b)=>a+b.val,0);
+    let cum=0;
+    $("abcTable").innerHTML=table(items.map(p=>{
+      cum+=p.val;
+      const pct=grandVal>0?(cum/grandVal)*100:100;
+      const cls=pct<=80?"A":pct<=95?"B":"C";
+      const pill=cls==="A"?"green":cls==="B"?"amber":"blue";
+      return `<tr>
+        <td><b>${p.name}</b><div class="code">${p.code}</div></td>
+        <td>${p.tot} ${p.unit}</td>
+        <td><b>${fmtMoney(p.val)}</b></td>
+        <td><span class="pill ${pill}">Sınıf ${cls}</span></td>
+      </tr>`;
+    }),["Ürün","Stok","Toplam Değer","ABC"]);
+
+    // SKT & FIFO
+    const sktItems=data.products.filter(p=>p.expiry).map(p=>({...p,days:daysUntil(p.expiry)})).sort((a,b)=>a.days-b.days);
+    $("sktList").innerHTML=sktItems.length?sktItems.map(p=>`
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)">
+        <div><b>${p.name}</b><div class="code">${p.code} · SKT: ${p.expiry} (FIFO Öncelikli)</div></div>
+        <span class="pill ${p.days<0?"red":p.days<=15?"amber":"green"}">${p.days<0?"Süresi Doldu":p.days+" gün kaldı"}</span>
+      </div>
+    `).join(""):'<div class="empty" style="padding:14px">SKT tanımlı ürün bulunmuyor.</div>';
+
+    // Ölü Stok (Son 30 gün hareket görmeyenler)
+    const cutoff=Date.now()-30*86400000;
+    const activeCodes=new Set(data.history.filter(h=>new Date(h.date).getTime()>=cutoff).map(h=>h.code));
+    const dead=data.products.filter(p=>totalStock(p)>0 && !activeCodes.has(p.code));
+    $("deadStockList").innerHTML=dead.length?dead.map(p=>`
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)">
+        <div><b>${p.name}</b><div class="code">${p.code} · Stok: ${totalStock(p)} ${p.unit}</div></div>
+        <span class="pill red">30+ Gün Hareketsiz</span>
+      </div>
+    `).join(""):'<div class="empty" style="padding:14px">Son 30 günde hareketsiz ürün yok.</div>';
+  }
+
+  function updateResetAlerts(){
+    const users=data.users||[];
+    const reqCount=users.filter(u=>u.resetRequested).length;
+    const badge=$("navStaffBadge");
+    const dashAlert=$("dashboardResetAlert");
+    if(!badge || !dashAlert) return;
+    if(isPrivileged(currentUser) && reqCount>0){
+      badge.textContent=reqCount;
+      badge.classList.remove("hidden");
+      dashAlert.classList.remove("hidden");
+      $("dashboardResetText").innerHTML=`<b>${reqCount} personel</b> şifre sıfırlama talebinde bulundu.`;
+    }else{
+      badge.classList.add("hidden");
+      dashAlert.classList.add("hidden");
+    }
+  }
+
+  function renderStaff(){
+    if(!$("staffTable")) return;
+    const users=data.users||[];
+    $("staffCount").textContent=users.length+" kişi";
+    if(cloudMode){
+      const staffForm=$("staffForm");
+      if(staffForm) staffForm.classList.remove("hidden");
+      const info=$("singleManagerInfo");
+      if(info) info.textContent="Yeni personel hesabı güvenli sunucu fonksiyonu üzerinden oluşturulur. Personel ID benzersiz olmalı; e-posta ve en az 8 karakterli ilk şifre girilmelidir.";
+    }
+    updateResetAlerts();
+    const isRealMgr=currentUser?.role==="manager";
+    $("staffTable").innerHTML=users.length
+      ? '<table><thead><tr><th>Personel &amp; Vardiya</th><th>ID</th><th>Rol / Yetki</th><th>İletişim</th><th>Durum &amp; İşlemler</th></tr></thead><tbody>'
+        + users.map(u=>{
+          const active=u.active!==false;
+          const delActive=isDelegationActive(u);
+          let roleBadge=u.role==="manager"
+            ?'<span class="pill purple">👑 Depo Sorumlusu</span>'
+            :'<span class="pill blue">Depo Personeli</span>';
+          if(delActive) roleBadge+=` <span class="pill amber">Vekil (${u.delegateUntil})</span>`;
+          if(!active) roleBadge+=' <span class="pill red">Pasif / Donduruldu</span>';
+
+          const btns=[];
+          if(isRealMgr && u.id!==currentUser.id && u.role!=="manager"){
+            btns.push(`<button type="button" class="${active?"amber-btn":"small"} small" data-toggle-active="${u.id}">${active?"Pasife Al":"Aktifleştir"}</button>`);
+            if(active) btns.push(`<button type="button" class="amber-btn small" data-open-delegate="${u.id}">Vekalet Ver / Güncelle</button>`);
+          }
+          return `<tr>
+            <td><b>${[u.firstName,u.lastName].filter(Boolean).join(" ")||u.id}</b><div class="code">${u.shift||"Gündüz"}</div></td>
+            <td><b>${u.id}</b></td>
+            <td>${roleBadge}</td>
+            <td>${u.phone}<div class="code">${u.age?u.age+" yaş":"-"} · ${u.gender||"-"}</div></td>
+            <td><div class="actions">${btns.join("")}</div></td>
+          </tr>`;
+        }).join("")
+        + '</tbody></table>'
+      : '<div class="empty">Henüz kayıtlı personel bulunmuyor.</div>';
+  }
+
+  function updateCountPreview(){
+    if(!$("countProduct") || !$("countWarehouse")) return;
+    const p=data.products.find(x=>String(x.id)===$("countProduct").value);
+    const w=$("countWarehouse").value;
+    const sys=p?(+p.stock[w]||0):0;
+    $("countSysQty").textContent=sys+(p?" "+p.unit:"");
+    const raw=$("countQty").value;
+    const badge=$("countDiffBadge");
+    if(raw===""){
+      badge.className="pill";
+      badge.textContent="Miktar girin";
+      return;
+    }
+    const diff=(+raw)-sys;
+    if(diff>0){badge.className="pill green";badge.textContent=`+${diff} Fazla`;}
+    else if(diff<0){badge.className="pill red";badge.textContent=`${diff} Eksik`;}
+    else{badge.className="pill blue";badge.textContent="0 (Tam Eşleşme)";}
+  }
+
+  function render(){
+    refreshSelects();
+    const totalQty=num(data.products.reduce((a,p)=>a+totalStock(p),0));
+    const totalVal=data.products.reduce((a,p)=>a+totalStock(p)*(+p.cost||0),0);
+    const lowItems=data.products.filter(p=>totalStock(p)<=p.min);
+    const expItems=data.products.filter(p=>p.expiry && daysUntil(p.expiry)<=15);
+
+    $("statProducts").textContent=data.products.length;
+    $("statStock").textContent=totalQty.toLocaleString("tr-TR");
+    $("statWarehouseCount").textContent=data.warehouses.length+" depoda toplam";
+    $("statValue").textContent=fmtMoney(totalVal);
+    $("statLow").textContent=lowItems.length;
+    const today=new Date().toDateString();
+    $("statMoves").textContent=data.history.filter(h=>new Date(h.date).toDateString()===today).length;
+
+    // Depo dağılım çubuğu
+    const colors=["#2563eb","#10b981","#8b5cf6","#f59e0b","#06b6d4"];
+    const whStats=data.warehouses.map((w,i)=>{
+      const q=num(data.products.reduce((acc,p)=>acc+(+p.stock[w]||0),0));
+      const pct=totalQty>0?Math.round((q/totalQty)*100):0;
+      return {w,q,pct,color:colors[i%colors.length]};
+    });
+    $("warehouseDistSummary").innerHTML=whStats.map(s=>`<span style="margin-left:10px"><b style="color:${s.color}">●</b> ${s.w}: <b>${s.q}</b> (%${s.pct})</span>`).join("");
+    $("warehouseDistBar").innerHTML=`<div class="progress-bar">${whStats.map(s=>`<div class="progress-seg" style="width:${s.pct}%;background:${s.color}" title="${s.w}: ${s.q}"></div>`).join("")}</div>`;
+
+    // Uyarı listesi
+    const totalAlerts=lowItems.length+expItems.length;
+    $("alertBadgeCount").textContent=totalAlerts+" uyarı";
+    const alertHtml=[
+      ...lowItems.map(p=>`<div style="padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <div><b>${p.name}</b><div class="code">${p.code} · Mevcut: ${totalStock(p)} ${p.unit} (Min: ${p.min})</div></div>
+        <span class="pill red">Kritik Stok</span>
+      </div>`),
+      ...expItems.map(p=>{
+        const d=daysUntil(p.expiry);
+        return `<div style="padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <div><b>${p.name}</b><div class="code">${p.code} · SKT: ${p.expiry}</div></div>
+          <span class="pill amber">${d<0?"SKT Geçti":d+" gün"}</span>
+        </div>`;
+      })
+    ].join("");
+    $("lowList").innerHTML=alertHtml||'<div class="empty">Kritik stok veya yaklaşan SKT uyarısı yok.</div>';
+
+    renderWarehouses();
+    renderProducts();
+    renderHistory();
+    renderHistory("recentTable",5);
+    renderCart();
+    renderAnalytics();
+    renderStaff();
+    $("pendingList").innerHTML=(data.transfers||[]).map(t=>`<p><b>${t.name}</b> · ${t.qty} ${t.unit} · ${t.from} → ${t.to} <span class="muted">(${t.by})</span>
+      ${canReceive(t)?`<button type="button" class="small success-btn" data-tr="${t.id}" data-ok="1">Teslim al</button>
+      <button type="button" class="small danger" data-tr="${t.id}">Reddet</button>`:'<span class="pill amber">Sorumlu onayı bekliyor</span>'}</p>`).join("")||'<div class="empty">Yolda transfer yok.</div>';
+  }
+
+  document.addEventListener("click",e=>{
+    const b=e.target.closest("[data-tr]");
+    if(b && currentUser){
+      const t=(data.transfers||[]).find(x=>x.id===b.dataset.tr);
+      const p=t && data.products.find(x=>x.id===t.pid);
+      if(!p) return;
+      if(!canReceive(t)) return toast("Bu transferi teslim alma yetkiniz yok.");
+      const ok=!!b.dataset.ok;
+      const why=ok?"Teslim alındı":(prompt("Reddetme nedeni:")||"").trim();
+      if(!why) return;
+      const w=ok?t.to:t.from;
+      p.stock[w]=num((+p.stock[w]||0)+t.qty);
+      data.transfers=data.transfers.filter(x=>x!==t);
+      log("Transfer",p,t.qty,w,why,ok?"(teslim)":"(red, kaynağa iade)");
+      render();
+    }
+    const u=e.target.closest("[data-undo]");
+    if(u && isPrivileged(currentUser)) undoMovement(u);
+  });
+
+  // Ters kaydı veritabanına yazar. [iptal:ID] etiketi, geri alınan kaydı işaretler.
+  async function undoMovement(btn){
+    const why=(prompt("Geri alma nedeni:")||"").trim();
+    if(!why) return;
+    btn.disabled=true;
+    let saved=false;
+    try{
+      await refreshCloudState(); // başka cihazda geri alınmış olabilir
+      const h=data.history.find(x=>String(x.id)===btn.dataset.undo);
+      const p=h && data.products.find(x=>String(x.id)===String(h.productId));
+      if(!p || h.reversed){ render(); return toast("Bu kayıt geri alınamıyor."); }
+      const type=h.type==="Giriş"?"Çıkış":"Giriş";
+      if(!data.warehouses.includes(h.warehouse)) return toast("Depo bulunamadı.");
+      if(type==="Çıkış" && (+p.stock[h.warehouse]||0)<h.qty) return toast("Geri almak için yeterli stok yok.");
+      await runStockTransaction(p.id,type,h.qty,
+        type==="Çıkış"?h.warehouse:null,
+        type==="Giriş"?h.warehouse:null,
+        "Ters kayıt [iptal:"+h.id+"]: "+why);
+      saved=true;
+      toast("İşlem geri alındı.");
+    }catch(err){
+      toast(saved?"İşlem geri alındı.":"Geri alma doğrulanamadı, geçmişi kontrol edin: "+cloudErrorMessage(err));
+    }finally{
+      btn.disabled=false;
+    }
+  }
+
+  window.addEventListener("storage",e=>{
+    if(cloudMode || e.key!==STORAGE_KEY) return;
+    data=loadData();
+    if(currentUser?.userRef){
+      const u=data.users.find(x=>x.id===currentUser.id);
+      if(!u || u.active===false || u.role!==currentUser.role) return $("logout").click();
+      currentUser.userRef=u;
+    }
+    if(currentUser) render();
+  });
+
+  function enterApp(user){
+    currentUser=user;
+    if(document.activeElement && typeof document.activeElement.blur==="function") document.activeElement.blur();
+    showInlineError("loginError","");
+    resetPasswordFields();
+    $("loginScreen").classList.add("hidden");
+    $("forgotScreen").classList.add("hidden");
+    $("firstSetupScreen").classList.add("hidden");
+    $("app").classList.remove("hidden");
+
+    const priv=isPrivileged(user);
+    [$("loadDemoBtn"),$("exportJsonBtn"),$("importJsonInput").parentElement].forEach(el=>el.classList.add("hidden"));
+    $("userName").textContent=user.name;
+    $("userRole").textContent=user.label;
+    $("avatar").textContent=user.role==="manager"?"👑":(priv?"🛡️":"P");
+
+    document.querySelectorAll(".privileged-only").forEach(el=>el.classList.toggle("hidden",!priv));
+    $("storageWarningBanner").classList.add("hidden");
+
+    if(user.role!=="manager" && (user.delegated || user.userRef?.delegated || (user.userRef && isDelegationActive(user.userRef)))){
+      $("delegationBanner").innerHTML=`🛡️ <b>Depo Sorumlusu Vekaleti</b> yetkiniz aktiftir. Sayım ve ürün yönetimi yetkileriniz açıktır.`;
+      $("delegationBanner").classList.remove("hidden");
+    }else{
+      $("delegationBanner").classList.add("hidden");
+    }
+    setPage("dashboard");
+  }
+
+  // GİRİŞ İŞLEMİ (Hem form submit hem doğrudan buton click desteği - iPhone Safari uyumlu)
+  async function handleLoginSubmit(e){
+    if(e) e.preventDefault();
+    if(loginLock) return;
+    loginLock=true;
+    $("loginSubmitBtn").disabled=true;
+    showInlineError("loginError","");
+    const id=($("loginUser").value||"").trim().toUpperCase();
+    const pass=$("loginPass").value||"";
+    try{
+      if(!id || !pass){
+        showInlineError("loginError","Lütfen Personel ID ve şifrenizi girin.");
+        return;
+      }
+      if(!supabaseClient) throw new Error("Supabase istemcisi yüklenemedi. İnternet bağlantınızı kontrol edin.");
+      const {data,error}=await supabaseClient.functions.invoke("admin-users",{body:{action:"login",personnel_code:id,password:pass}});
+      if(error) throw error;
+      if(data?.error||!data?.session) throw new Error(data?.error||"Personel ID veya şifre hatalı.");
+      const {data:sessionData,error:setError}=await supabaseClient.auth.setSession({access_token:data.session.access_token,refresh_token:data.session.refresh_token});
+      if(setError) throw setError;
+      const authData={user:sessionData.user};
+      const {data:profile,error:profileError}=await supabaseClient.from("profiles").select("*").eq("id",authData.user.id).eq("personnel_code",id).single();
+      if(profileError || !profile) throw new Error("Kullanıcı profili bulunamadı veya Personel ID eşleşmiyor. Depo sorumlusuyla görüşün.");
+      if(profile.is_active===false){
+        await supabaseClient.auth.signOut();
+        throw new Error("Bu personel hesabı pasife alınmış. Depo sorumlusuyla görüşün.");
+      }
+      cloudMode=true;
+      const account=await loadCloudData(authData.user,profile);
+      enterApp(account);
+      toast("Supabase hesabıyla güvenli giriş yapıldı.");
+    }catch(err){
+      cloudMode=false;
+      showInlineError("loginError",cloudErrorMessage(err));
+    }finally{
+      loginLock=false;
+      $("loginSubmitBtn").disabled=false;
+    }
+  }
+
+  $("loginForm").addEventListener("submit",handleLoginSubmit);
+  $("loginSubmitBtn").addEventListener("click",handleLoginSubmit);
+
+  $("firstSetupForm").addEventListener("submit",e=>{
+    e.preventDefault();
+    const q=$("firstQuestion").value;
+    const ans=($("firstAnswer").value||"").trim();
+    if(!pendingFirstLoginUser || !q || !ans) return toast("Lütfen bir kurtarma sorusu seçip cevabını yazın.");
+    const u=pendingFirstLoginUser.userRef;
+    u.recoveryQuestion=q;
+    u.recoveryAnswer=ans;
+    save();
+    const user=pendingFirstLoginUser;
+    pendingFirstLoginUser=null;
+    e.target.reset();
+    enterApp(user);
+    toast("Kurtarma sorunuz kaydedildi.");
+  });
+
+  // ŞİFRE SIFIRLAMA
+  $("showForgot").addEventListener("click",()=>{
+    verifiedRecoveryUser=null;
+    showInlineError("forgotError","");
+    resetPasswordFields();
+    $("loginScreen").classList.add("hidden");
+    $("forgotScreen").classList.remove("hidden");
+    $("recoveryStep").classList.add("hidden");
+    $("requestStatusBox").classList.add("hidden");
+    $("forgotId").value=$("loginUser").value.trim();
+  });
+
+  $("backToLogin").addEventListener("click",()=>{
+    verifiedRecoveryUser=null;
+    resetPasswordFields();
+    $("forgotScreen").classList.add("hidden");
+    $("loginScreen").classList.remove("hidden");
+  });
+
+  $("findRecovery").addEventListener("click",async()=>{
+    showInlineError("forgotError","");
+    const id=($("forgotId").value||"").trim().toUpperCase();
+    const email=AUTH_EMAIL_BY_CODE[id];
+    if(!email) return showInlineError("forgotError","Bu Personel ID için sıfırlama hesabı bulunamadı.");
+    try{
+      const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:window.location.href.split("#")[0]});
+      if(error) throw error;
+      $("recoveryStep").classList.remove("hidden");
+      $("questionBox").classList.add("hidden");
+      $("noQuestionAlert").classList.remove("hidden");
+      $("noQuestionAlert").textContent="Şifre sıfırlama bağlantısı kayıtlı e-posta adresinize gönderildiyse gelen kutunuzu kontrol edin. Bağlantıyı açarak yeni şifrenizi belirleyebilirsiniz.";
+      $("requestAdminReset").classList.add("hidden");
+      $("requestStatusBox").classList.add("hidden");
+    }catch(err){showInlineError("forgotError","Sıfırlama e-postası gönderilemedi: "+cloudErrorMessage(err));}
+  });
+
+  $("requestAdminReset").addEventListener("click",()=>{
+    if(!verifiedRecoveryUser) return;
+    verifiedRecoveryUser.resetRequested=true;
+    save();
+    $("requestStatusBox").textContent="Talebiniz depo sorumlusuna iletildi. Onaylandığında şifreniz 1234 olacaktır.";
+    $("requestStatusBox").classList.remove("hidden");
+    $("requestAdminReset").disabled=true;
+    $("requestAdminReset").textContent="Talep gönderildi (Onay bekliyor)";
+    toast("Sıfırlama talebi gönderildi.");
+  });
+
+  let passwordRecoverySession=false;
+  if(supabaseClient){
+    supabaseClient.auth.onAuthStateChange((event)=>{
+      if(event==="PASSWORD_RECOVERY"){
+        passwordRecoverySession=true;
+        $("loginScreen").classList.add("hidden");
+        $("forgotScreen").classList.remove("hidden");
+        $("recoveryStep").classList.remove("hidden");
+        $("questionBox").classList.remove("hidden");
+        $("recoveryQuestion").textContent="Yeni şifrenizi belirleyin.";
+        const answerField=$("recoveryAnswer").closest(".field");
+        if(answerField) answerField.classList.add("hidden");
+        $("requestAdminReset").classList.add("hidden");
+        $("noQuestionAlert").classList.add("hidden");
+        $("recoverySubmitBtn").textContent="Yeni şifreyi kaydet";
+      }
+    });
+  }
+
+  $("forgotForm").addEventListener("submit",async e=>{
+    e.preventDefault();
+    if(!passwordRecoverySession) return showInlineError("forgotError","Önce e-posta ile gönderilen şifre sıfırlama bağlantısını açın.");
+    const a=$("recoveryNewPass").value,b=$("recoveryNewPass2").value;
+    if(a.length<6||a!==b) return showInlineError("forgotError","Yeni şifreler aynı olmalı ve en az 6 karakter içermeli.");
+    try{
+      const {error}=await supabaseClient.auth.updateUser({password:a});
+      if(error) throw error;
+      passwordRecoverySession=false;
+      await supabaseClient.auth.signOut();
+      toast("Şifreniz güncellendi. Yeni şifrenizle giriş yapabilirsiniz.");
+      $("forgotScreen").classList.add("hidden");$("loginScreen").classList.remove("hidden");
+      $("loginPass").value="";resetPasswordFields();
+    }catch(err){showInlineError("forgotError","Şifre güncellenemedi: "+cloudErrorMessage(err));}
+  });
+
+  // PERSONEL & YETKİ YÖNETİMİ
+  $("staffForm").addEventListener("submit",async e=>{
+    e.preventDefault();
+    if(!isPrivileged(currentUser)) return toast("Bu işlem için yetkiniz yok.");
+    if(cloudMode){
+      const first=$("staffFirst").value.trim(), last=$("staffLast").value.trim(), id=$("staffId").value.trim().toUpperCase();
+      const email=$("staffEmail").value.trim().toLowerCase(), password=$("staffPassword").value;
+      const phone=$("staffPhone").value.trim(), age=Number($("staffAge").value), gender=$("staffGender").value;
+      if(!first||!last||!id||!email||!password||!phone||!age||!gender) return toast("Lütfen tüm personel bilgilerini doldurun.");
+      if(password.length<8) return toast("İlk şifre en az 8 karakter olmalı.");
+      if(!Number.isInteger(age)||age<16||age>100) return toast("Yaş 16 ile 100 arasında tam sayı olmalı.");
+      try{
+        const {data,error}=await supabaseClient.functions.invoke("admin-users",{body:{action:"create",personnel_code:id,email,password,first_name:first,last_name:last,full_name:first+" "+last,phone,age,gender,shift:$("staffShift").value}});
+        if(error) throw error; if(data?.error) throw new Error(data.error);
+        e.target.reset(); await refreshCloudState(); render(); toast("Personel hesabı oluşturuldu. Giriş bilgilerini personele güvenli şekilde iletin.");
+      }catch(err){toast("Personel oluşturulamadı: "+cloudErrorMessage(err));}
+      return;
+    }
+    const first=($("staffFirst").value||"").trim();
+    const last=($("staffLast").value||"").trim();
+    const id=($("staffId").value||"").trim();
+    const phone=($("staffPhone").value||"").trim();
+    const age=+$("staffAge").value;
+    const gender=$("staffGender").value;
+    if(!first||!last||!id||!phone||!age||!gender) return toast("Lütfen tüm personel bilgilerini doldurun.");
+    if(!Number.isInteger(age)||age<16||age>100) return toast("Yaş 16 ile 100 arasında tam sayı olmalı.");
+    if(id.toLocaleLowerCase("tr-TR")==="sorumlu") return toast("Bu ID sistem için ayrılmıştır.");
+    if((data.users||[]).some(u=>u.id.toLocaleLowerCase("tr-TR")===id.toLocaleLowerCase("tr-TR"))) return toast("Bu Personel ID zaten kayıtlı.");
+
+    data.users.push({
+      id,firstName:first,lastName:last,role:"staff",
+      shift:$("staffShift").value,phone,age,gender,
+      password:"1234",recoveryQuestion:"",recoveryAnswer:"",
+      resetRequested:false,active:true,delegateUntil:""
+    });
+    log("Sistem",{code:id,name:first+" "+last},1,"-","Yeni personel kaydı açıldı");
+    save();
+    e.target.reset();
+    renderStaff();
+    toast("Personel kaydedildi. Varsayılan şifre: 1234");
+  });
+
+  let adminResetPlaintext = "";
+  $("adminResetAllPasswords")?.addEventListener("click",async()=>{
+    if(!cloudMode || currentUser?.role!=="manager" || currentUser?.userRef?.is_active===false) return toast("Bu işlem yalnızca aktif yöneticilere açıktır.");
+    if(!confirm("P001–P005 dahil beş hesabın tamamının şifresi değiştirilecek. Eski şifreler geçersiz olacak. Devam edilsin mi?")) return;
+    const btn=$("adminResetAllPasswords");
+    btn.disabled=true; btn.textContent="Şifreler yenileniyor...";
+    const resultBox=$("adminResetResult");
+    const copyWrap=$("adminResetCopyWrap");
+    resultBox.classList.add("hidden"); copyWrap.classList.add("hidden");
+    adminResetPlaintext="";
+    try{
+      const {data:result,error}=await supabaseClient.functions.invoke("admin-reset-passwords",{body:{}});
+      if(error) throw error;
+      if(result?.error) throw new Error(result.error);
+      const rows=result?.results||[];
+      if(!rows.length) throw new Error("Sunucudan hesap sonucu dönmedi.");
+      adminResetPlaintext=rows.map(r=>r.success
+        ? `${r.personnel_code} | ${r.email} | ${r.temporary_password}`
+        : `${r.personnel_code} | ${r.email} | HATA: ${r.error||"Bilinmeyen hata"}`).join("\n");
+      const successCount=rows.filter(r=>r.success).length;
+      resultBox.textContent=`İşlem sonucu: ${successCount}/${rows.length} hesap güncellendi.\n\n${adminResetPlaintext}\n\nÖNEMLİ: Bu geçici şifreleri hemen güvenli bir yere kaydedin. Sayfayı kapatırsanız tekrar görüntüleyemezsiniz.`;
+      resultBox.classList.remove("hidden");
+      copyWrap.classList.remove("hidden");
+      if(successCount!==rows.length) toast(`${successCount}/${rows.length} hesap güncellendi. Hatalı hesapları kontrol edin.`);
+      else toast("Beş hesabın şifresi yenilendi. Şifreleri şimdi kaydedin.");
+    }catch(err){
+      resultBox.textContent="Şifre yenileme başarısız: "+cloudErrorMessage(err);
+      resultBox.classList.remove("hidden");
+      toast("Şifreler yenilenemedi.");
+    }finally{
+      btn.disabled=false; btn.textContent="Beş hesabın şifresini yenile";
+    }
+  });
+  $("adminResetCopy")?.addEventListener("click",async()=>{
+    if(!adminResetPlaintext) return;
+    try{await navigator.clipboard.writeText(adminResetPlaintext);toast("Şifre listesi panoya kopyalandı.");}
+    catch{toast("Otomatik kopyalama başarısız. Şifreleri ekrandan manuel kopyalayın.");}
+  });
+
+  $("staffTable").addEventListener("click",async e=>{
+    const activeBtn=e.target.closest("[data-toggle-active]");
+    if(cloudMode && activeBtn && currentUser?.role==="manager"){
+      const u=(data.users||[]).find(x=>x.id===activeBtn.dataset.toggleActive);
+      if(!u?.userRef?.id) return toast("Personel kaydı bulunamadı.");
+      const nextActive=u.active===false;
+      if(!confirm(`${u.firstName} ${u.lastName} hesabı ${nextActive?"aktifleştirilsin":"pasife alınsın"} mı?`)) return;
+      try{const {data:res,error}=await supabaseClient.functions.invoke("admin-users",{body:{action:"set_active",user_id:u.userRef.id,is_active:nextActive}});if(error)throw error;if(res?.error)throw new Error(res.error);await refreshCloudState();render();toast(nextActive?"Personel hesabı aktifleştirildi.":"Personel hesabı pasife alındı.");}catch(err){toast("Hesap durumu değiştirilemedi: "+cloudErrorMessage(err));}
+      return;
+    }
+    if(cloudMode && e.target.closest("[data-reset-user],[data-handover],[data-revoke-delegate]")) return toast("Bu işlem henüz sunucu tarafında etkinleştirilmedi.");
+    const resetBtn=e.target.closest("[data-reset-user]");
+    if(resetBtn && isPrivileged(currentUser)){
+      const u=(data.users||[]).find(x=>x.id===resetBtn.dataset.resetUser);
+      if(!u || (u.role==="manager" && !isMgr())) return toast("Bu işlem için yetkiniz yok.");
+      u.password="1234";
+      u.resetRequested=false;
+      log("Sistem",{code:u.id,name:u.firstName+" "+u.lastName},1,"-","Şifre 1234 olarak sıfırlandı");
+      save();renderStaff();
+      toast(`${u.firstName} ${u.lastName} şifresi 1234 olarak sıfırlandı.`);
+      return;
+    }
+
+    const delOpenBtn=e.target.closest("[data-open-delegate]");
+    if(delOpenBtn && currentUser?.role==="manager"){
+      const u=(data.users||[]).find(x=>x.id===delOpenBtn.dataset.openDelegate);
+      if(!u) return;
+      $("delegateUserId").value=u.id;
+      $("delegateUserName").value=`${u.firstName} ${u.lastName} (${u.id})`;
+      const nextWeek=new Date(Date.now()+7*86400000).toISOString().slice(0,10);
+      $("delegateUntil").value=u.delegateUntil||nextWeek;
+      $("delegateModal").classList.remove("hidden");
+      return;
+    }
+
+    const revBtn=e.target.closest("[data-revoke-delegate]");
+    if(revBtn && currentUser?.role==="manager"){
+      const u=(data.users||[]).find(x=>x.id===revBtn.dataset.revokeDelegate);
+      if(!u) return;
+      u.delegateUntil="";
+      log("Sistem",{code:u.id,name:u.firstName+" "+u.lastName},1,"-","Vekalet yetkisi sonlandırıldı");
+      save();renderStaff();
+      toast("Vekalet sonlandırıldı.");
+      return;
+    }
+
+    const handBtn=e.target.closest("[data-handover]");
+    if(handBtn && currentUser?.role==="manager"){
+      const target=(data.users||[]).find(x=>x.id===handBtn.dataset.handover);
+      if(!target) return;
+      if(!confirm(`Depo Sorumluluğu görevini ${target.firstName} ${target.lastName} (${target.id}) kişisine devretmek istediğinize emin misiniz?`)){
+        return;
+      }
+      (data.users||[]).forEach(x=>{
+        if(x.role==="manager") x.role="staff";
+      });
+      target.role="manager";
+      target.delegateUntil="";
+      log("Sistem",{code:target.id,name:target.firstName+" "+target.lastName},1,"-","Depo Sorumluluğu görevi devredildi");
+      save();
+      toast(`Sorumluluk ${target.firstName} ${target.lastName} kişisine devredildi. Yeniden giriş yapın.`);
+      $("logout").click();
+      return;
+    }
+
+    const actBtn=e.target.closest("[data-toggle-active]");
+    if(actBtn && currentUser?.role==="manager"){
+      const u=(data.users||[]).find(x=>x.id===actBtn.dataset.toggleActive);
+      if(!u) return;
+      u.active=u.active===false?true:false;
+      if(!u.active) u.delegateUntil="";
+      log("Sistem",{code:u.id,name:u.firstName+" "+u.lastName},1,"-",u.active?"Hesap aktifleştirildi":"Hesap pasife alındı (donduruldu)");
+      save();renderStaff();
+      toast(u.active?"Personel hesabı aktifleştirildi.":"Personel hesabı donduruldu.");
+    }
+  });
+
+  $("closeDelegateModal").addEventListener("click",()=>$("delegateModal").classList.add("hidden"));
+  $("delegateForm").addEventListener("submit",async e=>{
+    e.preventDefault();
+    const u=(data.users||[]).find(x=>x.id===$("delegateUserId").value),dt=$("delegateUntil").value;
+    if(!u?.userRef?.id||!dt) return toast("Lütfen geçerli bir personel ve bitiş tarihi seçin.");
+    try{
+      const endsAt=new Date(dt+"T23:59:59").toISOString();
+      const {error}=await supabaseClient.rpc("assign_manager_delegate",{p_delegate_id:u.userRef.id,p_ends_at:endsAt});
+      if(error) throw error;
+      await refreshCloudState();$("delegateModal").classList.add("hidden");render();toast("Vekalet Supabase'e kaydedildi.");
+    }catch(err){toast("Vekalet verilemedi: "+cloudErrorMessage(err));}
+  });
+
+  // AYARLAR
+  $("settingsForm").addEventListener("submit",async e=>{
+    e.preventDefault();
+    const a=$("settingsNewPass").value,b=$("settingsNewPass2").value;
+    if(a.length<6||a!==b) return toast("Yeni şifreler aynı olmalı ve en az 6 karakter içermeli.");
+    try{
+      const {error}=await supabaseClient.auth.updateUser({password:a});
+      if(error) throw error;
+      e.target.reset();resetPasswordFields();toast("Şifreniz Supabase Auth üzerinde güncellendi.");
+    }catch(err){toast("Şifre güncellenemedi: "+cloudErrorMessage(err));}
+  });
+
+  // DEPO YÖNETİMİ
+  $("warehouseForm").addEventListener("submit",e=>{
+    e.preventDefault();
+    if(!isPrivileged(currentUser)) return;
+    const name=($("newWarehouseName").value||"").trim();
+    if(!name) return toast("Depo adı girin.");
+    if(data.warehouses.some(w=>w.toLocaleLowerCase("tr-TR")===name.toLocaleLowerCase("tr-TR"))) return toast("Bu depo zaten mevcut.");
+    (async()=>{
+      try{
+        const {error}=await supabaseClient.from("warehouses").insert({name});
+        if(error) throw error;
+        await refreshCloudState();$("newWarehouseName").value="";render();toast("Yeni depo eklendi.");
+      }catch(err){toast("Depo eklenemedi: "+cloudErrorMessage(err));}
+    })();
+  });
+
+  $("warehouseTags").addEventListener("click",e=>{
+    const btn=e.target.closest("[data-del-wh]");
+    if(!btn || !isPrivileged(currentUser)) return;
+    const w=btn.dataset.delWh;
+    if((data.transfers||[]).some(t=>t.from===w||t.to===w)) return toast("Bu depoda yolda transfer var.");
+    const row=cloudWarehouseRows.find(x=>x.name===w);
+    if(!row) return;
+    (async()=>{
+      try{
+        const {error}=await supabaseClient.from("warehouses").delete().eq("id",row.id);
+        if(error) throw error;
+        await refreshCloudState();render();toast("Depo silindi.");
+      }catch(err){toast("Depo silinemedi. Depoda stok veya bağlı kayıt olabilir: "+cloudErrorMessage(err));}
+    })();
+  });
+
+  // ÜRÜN EKLEME / DÜZENLEME / SİLME
+  $("addProductBtn").addEventListener("click",()=>{
+    $("editProductId").value="";
+    $("productModalTitle").textContent="Yeni ürün ekle";
+    $("productForm").reset();
+    $("pMin").value=10;
+    $("pCost").value=0;
+    $("pQty").value=0;
+    $("pInitQtyWrap").classList.remove("hidden");
+    $("productModal").classList.remove("hidden");
+  });
+  $("closeProductModal").addEventListener("click",()=>$("productModal").classList.add("hidden"));
+
+  $("productForm").addEventListener("submit",async e=>{
+    e.preventDefault();
+    if(!isPrivileged(currentUser)) return toast("Yetkiniz yok.");
+    const editId=$("editProductId").value,code=($("pCode").value||"").trim(),name=($("pName").value||"").trim();
+    const shelf=($("pShelf").value||"").trim(),unit=$("pUnit").value,min=Math.max(0,+$("pMin").value||0);
+    const cost=Math.max(0,+$("pCost").value||0),expiry=$("pExpiry").value||null;
+    if(!code||!name) return toast("Ürün kodu ve adı zorunludur.");
+    if(data.products.some(p=>String(p.id)!==editId&&p.code.toLowerCase()===code.toLowerCase())) return toast("Bu ürün kodu zaten kullanılıyor.");
+    const payload={code,name,unit,min_stock:min,shelf_code:shelf||null,unit_cost:cost,expiry_date:expiry};
+    try{
+      if(editId){
+        const {error}=await supabaseClient.from("products").update(payload).eq("id",editId);
+        if(error) throw error;
+      }else{
+        const initQty=Math.max(0,num($("pQty").value));
+        if(badQty({unit},initQty)) return toast("Bu birimde küsuratlı miktar girilemez.");
+        const {data:created,error}=await supabaseClient.from("products").insert(payload).select().single();
+        if(error) throw error;
+        if(initQty>0) await runStockTransaction(created.id,"Giriş",initQty,null,data.warehouses[0],"İlk ürün kaydı");
+      }
+      await refreshCloudState();$("productModal").classList.add("hidden");e.target.reset();render();
+      toast(editId?"Ürün güncellendi.":"Ürün Supabase'e eklendi.");
+    }catch(err){toast("Ürün kaydedilemedi: "+cloudErrorMessage(err));}
+  });
+
+  $("productsTable").addEventListener("click",e=>{
+    const editBtn=e.target.closest("[data-edit-prod]");
+    if(editBtn && isPrivileged(currentUser)){
+      const p=data.products.find(x=>String(x.id)===editBtn.dataset.editProd);
+      if(!p) return;
+      $("editProductId").value=p.id;
+      $("productModalTitle").textContent="Ürünü düzenle";
+      $("pCode").value=p.code;
+      $("pShelf").value=p.shelf||"";
+      $("pName").value=p.name;
+      $("pUnit").value=p.unit;
+      $("pMin").value=p.min;
+      $("pCost").value=p.cost||0;
+      $("pExpiry").value=p.expiry||"";
+      $("pInitQtyWrap").classList.add("hidden");
+      $("productModal").classList.remove("hidden");
+      return;
+    }
+    const delBtn=e.target.closest("[data-del-prod]");
+    if(delBtn && isPrivileged(currentUser)){
+      const p=data.products.find(x=>String(x.id)===delBtn.dataset.delProd);
+      if(!p) return;
+      if(totalStock(p)>0 || (data.transfers||[]).some(t=>t.pid===p.id)) return toast("Stoğu veya yolda transferi olan ürün silinemez.");
+      if(!confirm(`"${p.name}" ürününü silmek istediğinize emin misiniz?`)) return;
+      (async()=>{
+        try{
+          const {error}=await supabaseClient.from("products").delete().eq("id",p.id);
+          if(error) throw error;
+          await refreshCloudState();render();toast("Ürün silindi.");
+        }catch(err){toast("Ürün silinemedi: "+cloudErrorMessage(err));}
+      })();
+    }
+  });
+
+  // DEMO VERİ, EXCEL (CSV) VE JSON YEDEK
+  $("loadDemoBtn").addEventListener("click",()=>{
+    if(!isMgr()) return;
+    if(!confirm("Mevcut verilerin üzerine örnek depo verileri yüklensin mi?")) return;
+    data={...createDemoData(),users:data.users,transfers:[]};
+    save();render();
+    toast("8 örnek ürün ve hareket geçmişi yüklendi.");
+  });
+
+  $("exportCsvBtn").addEventListener("click",()=>{
+    const headers=["Kod","Ürün Adı","Raf","Birim","Toplam Stok",...data.warehouses,"Min Seviye","Birim Maliyet","Toplam Değer","SKT"];
+    const rows=data.products.map(p=>[
+      p.code,p.name,p.shelf||"",p.unit,totalStock(p),
+      ...data.warehouses.map(w=>p.stock[w]||0),
+      p.min,p.cost||0,totalStock(p)*(+p.cost||0),p.expiry||""
+    ]);
+    const csv="\uFEFF"+[headers,...rows].map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(";")).join("\n");
+    const blob=new Blob([csv],{type:"text/csv;charset=utf-8;"});
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);
+    a.download=`DepoTakip_Stok_${new Date().toISOString().slice(0,10)}.csv`;
+    a.click();
+    toast("Excel uyumlu CSV raporu indirildi.");
+  });
+
+  $("exportJsonBtn").addEventListener("click",()=>{
+    if(!isMgr()) return;
+    const gizli=["password","recoveryAnswer","recoveryQuestion"];
+    const blob=new Blob([JSON.stringify(data,(k,v)=>gizli.includes(k)?undefined:v,2)],{type:"application/json"});
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);
+    a.download=`DepoTakip_Yedek_${new Date().toISOString().slice(0,10)}.json`;
+    a.click();
+    toast("JSON yedek dosyası indirildi.");
+  });
+
+  $("importJsonInput").addEventListener("change",e=>{
+    const file=e.target.files?.[0];
+    if(!file || !isMgr()) return;
+    const reader=new FileReader();
+    reader.onload=ev=>{
+      try{
+        const parsed=JSON.parse(ev.target.result);
+        if(!Array.isArray(parsed.products)) throw new Error();
+        data={
+          warehouses:Array.isArray(parsed.warehouses)&&parsed.warehouses.length?parsed.warehouses:["Ana Depo","Yedek Depo"],
+          products:parsed.products,
+          history:Array.isArray(parsed.history)?parsed.history:[],
+          // Yedekte şifre yok: mevcut hesabınki korunur, yeni hesap 1234 alır
+          users:(Array.isArray(parsed.users)?parsed.users:[]).map(u=>{
+            const old=data.users.find(x=>x.id===u.id);
+            return {...u,password:old?.password||"1234",recoveryQuestion:old?.recoveryQuestion||"",recoveryAnswer:old?.recoveryAnswer||""};
+          }),
+          transfers:Array.isArray(parsed.transfers)?parsed.transfers:[]
+        };
+        save();render();
+        toast("JSON yedeği başarıyla geri yüklendi.");
+      }catch(err){
+        toast("Geçersiz yedek dosyası.");
+      }
+      e.target.value="";
+    };
+    reader.readAsText(file);
+  });
+
+  // STOK İŞLEMİ & TOPLU SEPET
+  $("transactionForm").addEventListener("submit",guard(async e=>{
+    e.preventDefault();
+    const p=data.products.find(x=>String(x.id)===$("txProduct").value);
+    const type=$("txType").value,w=$("txWarehouse").value,qty=num($("txQty").value);
+    if(!p || qty<=0) return toast("Geçerli bir ürün ve pozitif miktar girin.");
+    if(badQty(p,qty)) return toast("Bu birimde küsuratlı miktar girilemez.");
+    if(type==="Çıkış" && (+p.stock[w]||0)<qty) return toast(`${w} içinde yetersiz stok! (Mevcut: ${p.stock[w]||0})`);
+    if(!notDouble([type,p.id,w,qty].join())) return;
+    try{
+      await runStockTransaction(p.id,type,qty,type==="Çıkış"?w:null,type==="Giriş"?w:null,$("txNote").value.trim());
+      e.target.reset();toast("Stok işlemi Supabase'e kaydedildi.");
+    }catch(err){toast("Stok işlemi kaydedilemedi: "+cloudErrorMessage(err));}
+  }));
+
+  $("addToCartBtn").addEventListener("click",()=>{
+    const p=data.products.find(x=>String(x.id)===$("txProduct").value);
+    const type=$("txType").value;
+    const w=$("txWarehouse").value;
+    const qty=num($("txQty").value);
+    if(!p || qty<=0) return toast("Sepete eklemek için ürün ve miktar girin.");
+    if(badQty(p,qty)) return toast("Bu birimde küsuratlı miktar girilemez.");
+    txCart.push({productId:p.id,productName:`${p.code} — ${p.name}`,type,warehouse:w,qty});
+    $("txQty").value="";
+    renderCart();
+    toast("Kalem mal kabul sepetine eklendi.");
+  });
+
+  $("cartList").addEventListener("click",e=>{
+    const btn=e.target.closest("[data-remove-cart]");
+    if(!btn || busy) return;
+    txCart.splice(+btn.dataset.removeCart,1);
+    renderCart();
+  });
+
+  $("clearCartBtn").addEventListener("click",()=>{txCart=[];renderCart();});
+
+  $("commitCartBtn").addEventListener("click",guard(async()=>{
+    if(!txCart.length) return;
+    const tempStocks={};data.products.forEach(p=>{tempStocks[p.id]={...p.stock};});
+    for(const item of txCart){
+      const st=tempStocks[item.productId];if(!st) return toast("Sepetteki ürün bulunamadı.");
+      if(item.type==="Çıkış"){
+        if((+st[item.warehouse]||0)<item.qty) return toast(`Yetersiz stok: ${item.productName} (${item.warehouse})`);
+        st[item.warehouse]=num(st[item.warehouse]-item.qty);
+      }else st[item.warehouse]=(+st[item.warehouse]||0)+item.qty;
+    }
+    const note=($("cartNote").value||"").trim()||"Toplu stok işlemi";
+    try{
+      // Kaydedilen kalem hemen sepetten çıkar; hata olursa yalnızca kalanlar durur.
+      while(txCart.length){
+        const item=txCart[0];
+        await runStockTransaction(item.productId,item.type,item.qty,item.type==="Çıkış"?item.warehouse:null,item.type==="Giriş"?item.warehouse:null,note);
+        txCart.shift();renderCart();
+      }
+      txCart=[];$("cartNote").value="";renderCart();toast("Sepet işlemleri Supabase'e kaydedildi.");
+    }catch(err){toast("Kalan kalemler sepette. Tekrar deneyebilirsiniz. Hata: "+cloudErrorMessage(err));}
+  }));
+
+  // DEPO TRANSFERİ
+  $("transferForm").addEventListener("submit",guard(async e=>{
+    e.preventDefault();
+    const p=data.products.find(x=>String(x.id)===$("trProduct").value);
+    const from=$("trFrom").value,to=$("trTo").value,qty=num($("trQty").value);
+    if(!p) return toast("Ürün seçin.");
+    if(from===to) return toast("Kaynak ve hedef depo farklı olmalı.");
+    if(qty<=0) return toast("Geçerli bir transfer miktarı girin.");
+    if((+p.stock[from]||0)<qty) return toast(`${from} içinde yeterli stok yok.`);
+    if(badQty(p,qty)) return toast("Bu birimde küsuratlı miktar girilemez.");
+    if(!notDouble(["T",p.id,from,to,qty].join())) return;
+    try{
+      await runStockTransaction(p.id,"Transfer",qty,from,to,$("trNote").value.trim()||"Depolar arası transfer");
+      e.target.reset();toast("Transfer iki depo arasında atomik olarak kaydedildi.");
+    }catch(err){toast("Transfer kaydedilemedi: "+cloudErrorMessage(err));}
+  }));
+
+  // SAYIM / DÜZELTME
+  $("countProduct").addEventListener("change",updateCountPreview);
+  $("countWarehouse").addEventListener("change",updateCountPreview);
+  $("countQty").addEventListener("input",updateCountPreview);
+
+  $("countForm").addEventListener("submit",guard(async e=>{
+    e.preventDefault();
+    const p=data.products.find(x=>String(x.id)===$("countProduct").value);
+    const w=$("countWarehouse").value,raw=$("countQty").value,note=($("countNote").value||"").trim();
+    if(!p || raw==="" || +raw<0) return toast("Geçerli bir sayım miktarı girin.");
+    if(!note) return toast("Lütfen sayım açıklaması yazın.");
+    const actual=num(raw);
+    if(badQty(p,actual)) return toast("Bu birimde küsuratlı miktar girilemez.");
+    try{
+      await runStockCount(p.id,w,actual,note);
+      e.target.reset();toast("Fiziksel sayım Supabase'e kaydedildi.");
+    }catch(err){toast("Sayım kaydedilemedi: "+cloudErrorMessage(err));}
+  }));
+
+  // BARKOD OKUMA MODALI
+  function stopScanner(){
+    if(scanTimer){clearInterval(scanTimer);scanTimer=null;}
+    if(scanStream){scanStream.getTracks().forEach(t=>t.stop());scanStream=null;}
+  }
+
+  function applyScannedCode(code){
+    const clean=(code||"").trim();
+    if(!clean) return;
+    stopScanner();
+    $("scanModal").classList.add("hidden");
+    const target=$(scanTargetId);
+    if(!target) return;
+    if(target.tagName==="INPUT"){
+      target.value=clean;
+      target.dispatchEvent(new Event("input"));
+      toast("Kod uygulandı: "+clean);
+    }else if(target.tagName==="SELECT"){
+      const match=data.products.find(p=>p.code.toLowerCase()===clean.toLowerCase() || p.name.toLowerCase().includes(clean.toLowerCase()));
+      if(match){
+        target.value=String(match.id);
+        target.dispatchEvent(new Event("change"));
+        toast("Ürün seçildi: "+match.name);
+      }else{
+        toast("Eşleşen ürün bulunamadı: "+clean);
+      }
+    }
+  }
+
+  document.addEventListener("click",async e=>{
+    const scanBtn=e.target.closest("[data-scan-target]");
+    if(!scanBtn) return;
+    scanTargetId=scanBtn.dataset.scanTarget;
+    $("manualBarcodeInput").value="";
+    $("scanModal").classList.remove("hidden");
+
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      $("scanStatus").textContent="Kamera erişimi bu görünümde desteklenmiyor. Kodu aşağıya elle yazabilirsiniz.";
+      return;
+    }
+    try{
+      scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});
+      $("scanVideo").srcObject=scanStream;
+      if("BarcodeDetector" in window){
+        const detector=new window.BarcodeDetector();
+        $("scanStatus").textContent="Barkod veya QR kodu çerçeveye hizalayın...";
+        scanTimer=setInterval(async()=>{
+          try{
+            const codes=await detector.detect($("scanVideo"));
+            if(codes && codes.length && codes[0].rawValue){
+              applyScannedCode(codes[0].rawValue);
+            }
+          }catch(err){}
+        },450);
+      }else{
+        $("scanStatus").textContent="Kamera açık (Safari otomatik barkod çözücüyü desteklemiyorsa kodu aşağıya yazın).";
+      }
+    }catch(err){
+      $("scanStatus").textContent="Kamera izni alınamadı. Ürün kodunu aşağıya elle girebilirsiniz.";
+    }
+  });
+
+  $("closeScanModal").addEventListener("click",()=>{stopScanner();$("scanModal").classList.add("hidden");});
+  $("applyManualBarcodeBtn").addEventListener("click",()=>applyScannedCode($("manualBarcodeInput").value));
+
+  // NAVİGASYON & FİLTRELER
+  $("logout").addEventListener("click",async()=>{
+    try{ if(supabaseClient) await supabaseClient.auth.signOut(); }catch(e){}
+    cloudMode=false;
+    cloudWarehouseRows=[];cloudProfileRows=[];
+    currentUser=null;
+    txCart=[];
+    resetPasswordFields();
+    $("app").classList.add("hidden");
+    $("loginScreen").classList.remove("hidden");
+    $("loginPass").value="";
+    $("loginHintBox").classList.add("hidden");
+  });
+
+  $("menuToggle").addEventListener("click",()=>{
+    const open=$("nav").classList.toggle("open");
+    $("menuToggle").setAttribute("aria-expanded",String(open));
+    $("menuToggle").setAttribute("aria-label",open?"Menüyü kapat":"Menüyü aç");
+    $("menuToggle").textContent=open?"×":"☰";
+  });
+
+  $("nav").addEventListener("click",e=>{
+    const b=e.target.closest("button[data-page]");
+    if(b) setPage(b.dataset.page);
+  });
+
+  document.addEventListener("click",e=>{
+    const b=e.target.closest("[data-goto]");
+    if(b) setPage(b.dataset.goto);
+  });
+
+  $("productSearch").addEventListener("input",renderProducts);
+  ["histSearch","histType","histWarehouse","histFrom","histTo"].forEach(id=>{
+    if($(id)) $(id).addEventListener("input",()=>renderHistory());
+  });
+
+  $("loginHintBox").classList.toggle("hidden",hasRealManager());
+  resetPasswordFields();
+})();
+</script>
+</body>
+</html>
