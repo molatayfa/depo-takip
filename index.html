@@ -1664,7 +1664,13 @@ tr:hover td{background:#fdf8ee}
       }
       if(!supabaseClient) throw new Error("Supabase istemcisi yüklenemedi. İnternet bağlantınızı kontrol edin.");
       const {data,error}=await supabaseClient.functions.invoke("admin-users",{body:{action:"login",personnel_code:id,password:pass}});
-      if(error) throw error;
+      if(error){
+        const status=error.context?.status;
+        let msg=""; try{ msg=(await error.context.json()).error||""; }catch(e){}
+        if(status===429) throw new Error("Çok fazla deneme yaptınız. Biraz bekleyip tekrar deneyin.");
+        if(status>=400 && status<500) throw new Error(/pasif|dondur/i.test(msg)?msg:"Hatalı Personel ID veya şifre girdiniz.");
+        throw new Error("Sunucuya ulaşılamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.");
+      }
       if(data?.error||!data?.session) throw new Error(data?.error||"Personel ID veya şifre hatalı.");
       const {data:sessionData,error:setError}=await supabaseClient.auth.setSession({access_token:data.session.access_token,refresh_token:data.session.refresh_token});
       if(setError) throw setError;
