@@ -970,7 +970,7 @@ tr:hover td{background:#fdf8ee}
       const personName=person?.full_name||[person?.first_name,person?.last_name].filter(Boolean).join(" ")||"Personel";
       const type=t.transaction_type;
       return {
-        id:t.id,type,productId:t.product_id,
+        id:t.id,type,productId:t.product_id,byManager:person?.role==="manager",
         reversed:/^(Ters kayıt|\[transfer\])/.test(t.description||"")||(txRes.data||[]).some(r=>(r.description||"").includes("[iptal:"+t.id+"]")),
         code:prod?.code||"-",name:prod?.name||"Silinmiş ürün",qty:Number(t.quantity)||0,
         warehouse:type==="Giriş"?(dst||src||"-"):(src||dst||"-"),
@@ -1008,7 +1008,7 @@ tr:hover td{background:#fdf8ee}
           .sort((a,b)=>a.date.localeCompare(b.date))[0];
         if(end) hidden.add(end);
         const why=!ok && end ? end.note.slice(start.length).replace(/^:\s*/,"") : "";
-        result=(ok?"Teslim alındı":"Reddedildi, stok kaynağa döndü")+(end?" ("+end.user+")":"")+(why?". Neden: "+why:"");
+        result=(ok?"Teslim alındı":"Reddedildi, stok kaynağa döndü")+(end?" ("+(end.byManager?"Sorumlu":end.user)+")":"")+(why?". Neden: "+why:"");
       }
       row.type="Transfer"; row.extra="→ "+to; row.note=(own?own+" · ":"")+result;
     });
