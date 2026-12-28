@@ -978,10 +978,10 @@ tr:hover td{background:#fdf8ee}
       };
     });
     const [ptRes,dlRes]=await Promise.all([
-      supabaseClient.from("pending_transfers").select("*").eq("status","bekliyor"),
+      supabaseClient.from("pending_transfers").select("*"),
       supabaseClient.rpc("active_delegations")
     ]);
-    const transfers=(ptRes.data||[]).map(t=>{
+    const transfers=(ptRes.data||[]).filter(t=>t.status==="bekliyor").map(t=>{
       const p=products.find(x=>String(x.id)===String(t.product_id));
       const sender=cloudProfileRows.find(u=>u.id===t.sent_by);
       return {id:t.id,name:p?.name||"-",unit:p?.unit||"",pid:t.product_id,qty:Number(t.quantity),
@@ -992,7 +992,28 @@ tr:hover td{background:#fdf8ee}
       const d=(dlRes.data||[]).find(x=>x.delegate_id===u.userRef.id);
       u.delegateUntil=d?d.ends_at.slice(0,10):"";
     });
-    data={warehouses:cloudWarehouseRows.map(w=>w.name),products,history,users,transfers};
+    // Her transfer geçmişte tek satır: gönderim kaydına sonuç yazılır, teslim/red kaydı gizlenir.
+    const hidden=new Set();
+    [...(ptRes.data||[])].sort((a,b)=>a.tx_id-b.tx_id).forEach(t=>{
+      const row=history.find(h=>String(h.id)===String(t.tx_id));
+      if(!row) return;
+      const to=warehouseName.get(String(t.to_warehouse_id));
+      const own=row.note.replace(/^\[transfer\] Gönderildi:\s*/,"");
+      let result="Teslim bekliyor";
+      if(t.status!=="bekliyor"){
+        const ok=t.status==="teslim";
+        const start=ok?"[transfer] Teslim alındı":"[transfer] Reddedildi";
+        const end=history.filter(h=>!hidden.has(h) && h.note.startsWith(start) && String(h.productId)===String(t.product_id)
+          && h.qty===Number(t.quantity) && h.warehouse===(ok?to:row.warehouse) && h.date>=row.date)
+          .sort((a,b)=>a.date.localeCompare(b.date))[0];
+        if(end) hidden.add(end);
+        const why=!ok && end ? end.note.slice(start.length).replace(/^:\s*/,"") : "";
+        result=(ok?"Teslim alındı":"Reddedildi, stok kaynağa döndü")+(end?" ("+end.user+")":"")+(why?". Neden: "+why:"");
+      }
+      row.type="Transfer"; row.extra="→ "+to; row.note=(own?own+" · ":"")+result;
+    });
+    history.forEach(h=>{ h.note=h.note.replace(/^\[transfer\]\s*/,"").replace(/\s*\[iptal:[^\]]*\]/,""); });
+    data={warehouses:cloudWarehouseRows.map(w=>w.name),products,history:history.filter(h=>!hidden.has(h)),users,transfers};
     const {data:managerFlag,error:managerError}=await supabaseClient.rpc("is_manager");
     if(managerError) throw managerError;
     const me=cloudProfileRows.find(u=>u.id===authUser.id)||profile;
