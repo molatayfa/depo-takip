@@ -1705,7 +1705,7 @@ tr:hover td{background:#fdf8ee}
       cloudMode=true;
       const account=await loadCloudData(authData.user,profile);
       enterApp(account);
-      toast("Supabase hesabıyla güvenli giriş yapıldı.");
+      toast("Giriş başarılı.");
     }catch(err){
       cloudMode=false;
       showInlineError("loginError",cloudErrorMessage(err));
@@ -1988,7 +1988,7 @@ tr:hover td{background:#fdf8ee}
       const endsAt=new Date(dt+"T23:59:59").toISOString();
       const {error}=await supabaseClient.rpc("assign_manager_delegate",{p_delegate_id:u.userRef.id,p_ends_at:endsAt});
       if(error) throw error;
-      await refreshCloudState();$("delegateModal").classList.add("hidden");render();toast("Vekalet Supabase'e kaydedildi.");
+      await refreshCloudState();$("delegateModal").classList.add("hidden");render();toast("Vekalet başarıyla kaydedildi.");
     }catch(err){toast("Vekalet verilemedi: "+cloudErrorMessage(err));}
   });
 
@@ -2000,7 +2000,7 @@ tr:hover td{background:#fdf8ee}
     try{
       const {error}=await supabaseClient.auth.updateUser({password:a});
       if(error) throw error;
-      e.target.reset();resetPasswordFields();toast("Şifreniz Supabase Auth üzerinde güncellendi.");
+      e.target.reset();resetPasswordFields();toast("Şifreniz başarıyla güncellendi.");
     }catch(err){toast("Şifre güncellenemedi: "+cloudErrorMessage(err));}
   });
 
@@ -2184,7 +2184,7 @@ tr:hover td{background:#fdf8ee}
     if(!notDouble([type,p.id,w,qty].join())) return;
     try{
       await runStockTransaction(p.id,type,qty,type==="Çıkış"?w:null,type==="Giriş"?w:null,$("txNote").value.trim());
-      e.target.reset();toast("Stok işlemi Supabase'e kaydedildi.");
+      e.target.reset();toast("Stok işlemi başarıyla kaydedildi.");
     }catch(err){toast("Stok işlemi kaydedilemedi: "+cloudErrorMessage(err));}
   }));
 
@@ -2228,7 +2228,7 @@ tr:hover td{background:#fdf8ee}
         await runStockTransaction(item.productId,item.type,item.qty,item.type==="Çıkış"?item.warehouse:null,item.type==="Giriş"?item.warehouse:null,note);
         txCart.shift();renderCart();
       }
-      txCart=[];$("cartNote").value="";renderCart();toast("Sepet işlemleri Supabase'e kaydedildi.");
+      txCart=[];$("cartNote").value="";renderCart();toast("Sepetteki işlemler başarıyla kaydedildi.");
     }catch(err){toast("Kalan kalemler sepette. Tekrar deneyebilirsiniz. Hata: "+cloudErrorMessage(err));}
   }));
 
@@ -2264,7 +2264,7 @@ tr:hover td{background:#fdf8ee}
     if(badQty(p,actual)) return toast("Bu birimde küsuratlı miktar girilemez.");
     try{
       await runStockCount(p.id,w,actual,note);
-      e.target.reset();toast("Fiziksel sayım Supabase'e kaydedildi.");
+      e.target.reset();toast("Sayım başarıyla kaydedildi.");
     }catch(err){toast("Sayım kaydedilemedi: "+cloudErrorMessage(err));}
   }));
 
